@@ -174,3 +174,4 @@ nav a[aria-current="page"]{color:#fff}
 .music.on{border-color:transparent;box-shadow:none}
 .eq{height:12px}.eq i{width:2px}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+section h2::before{content:none!important}
