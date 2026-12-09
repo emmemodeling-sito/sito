@@ -208,3 +208,4 @@ nav a[href="progetti.html"]:hover{color:#000;background:var(--g)}
 .mkb{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--g);border-radius:8px;color:#fff;text-decoration:none;font:600 .9rem "Space Grotesk","Inter",sans-serif;box-shadow:0 0 10px rgba(57,255,20,.3);transition:background .2s,color .2s}
 .mkb svg{width:18px;height:18px;color:var(--g)}
 .mkb:hover{background:var(--g);color:#000}.mkb:hover svg{color:#000}
+@media (max-width:480px){.mkl{flex-basis:100%}}
