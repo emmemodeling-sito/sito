@@ -203,3 +203,8 @@ nav a[href="progetti.html"]{color:#fff;font-weight:700;padding:6px 12px;border:2
 nav a[href="progetti.html"]:hover{color:#000;background:var(--g)}
 @media (max-width:480px){nav a[href="progetti.html"]{padding:4px 7px}nav .w{gap:10px}nav a{font-size:.68rem;letter-spacing:.03em}}
 @media (max-width:370px){nav .w{gap:8px}nav a{font-size:.62rem}}
+.mk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.mkl{color:var(--m);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-family:"Space Grotesk","Inter",sans-serif}
+.mkb{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--g);border-radius:8px;color:#fff;text-decoration:none;font:600 .9rem "Space Grotesk","Inter",sans-serif;box-shadow:0 0 10px rgba(57,255,20,.3);transition:background .2s,color .2s}
+.mkb svg{width:18px;height:18px;color:var(--g)}
+.mkb:hover{background:var(--g);color:#000}.mkb:hover svg{color:#000}
