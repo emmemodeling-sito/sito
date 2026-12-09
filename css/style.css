@@ -252,3 +252,7 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 @keyframes wallin{to{opacity:.42}}
 .lab .cover{fill:#000;stroke:none}
 @media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.42;animation:none}}
+/* logo hero più piccolo e netto */
+.print{width:min(78%,340px);margin:0 auto 28px!important}
+.print .nozzle{height:1px;box-shadow:none}
+.phead .back img{width:min(50%,180px)}
