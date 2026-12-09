@@ -241,3 +241,106 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .smap-list li{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:4px 24px}
 .smap-list li a{min-width:0}
 @media (max-width:640px){.smap-list li{grid-template-columns:1fr}}
+/* ===== Hero più moderno ===== */
+.js .print img{animation:layer 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.print .nozzle{height:1px;box-shadow:0 0 6px rgba(57,255,20,.6)}
+.js .print .nozzle{animation:nozzle 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.type::after,.type.on::after{content:none!important}
+.hero .lead{opacity:0;animation:fadeup .8s ease 3.4s forwards}
+.hero .btn{opacity:0;animation:fadeup .8s ease 3.6s forwards!important}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cv::after,.im button::after{content:none!important}
+@media (prefers-reduced-motion:reduce){.hero .lead,.hero .btn{opacity:1;animation:none!important}}
+/* cursore normale */
+@media (hover:hover) and (pointer:fine){html,body{cursor:auto}a,button,.btn,.card,.im button,label,summary{cursor:pointer}#lb{cursor:default}}
+/* Disegno CAD del laboratorio sotto il logo */
+.lab{display:block;width:min(100%,640px);height:auto;margin:-8px auto 30px;overflow:visible}
+.lab path{fill:none;stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.lab .dim path{stroke:#8a9a88;opacity:.35;stroke-dasharray:4 3}
+.lab text{font:500 7px "Space Grotesk","Inter",sans-serif;letter-spacing:.12em;fill:#8a9a88;opacity:0;animation:labt .6s ease 4.2s forwards}
+.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .15s)}
+.js .lab .ph path{animation-delay:calc(1.7s + 9 * .15s)}
+.js .lab .dim path{opacity:0;animation:labt .8s ease 4s forwards}
+.lab .ph{animation:head 6s ease-in-out 4.6s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes labt{to{opacity:.35}}
+@keyframes head{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
+@media (prefers-reduced-motion:reduce){.js .lab path{animation:none!important;stroke-dashoffset:0!important}.lab .dim path,.lab text{opacity:.35;animation:none}.lab .ph{animation:none}}
+.lab .w path{stroke:#fff;opacity:.4}
+.lab .glass{fill:rgba(57,255,20,.04);stroke:none}
+.lab .scr{opacity:0;animation:labs 1s ease 2.9s forwards}
+.js .lab .glass{opacity:0;animation:labs 1s ease 2.4s forwards}
+@keyframes labs{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lab .scr,.js .lab .glass{opacity:1;animation:none}}
+/* disegno a linea continua, in loop */
+.lab .one{stroke-width:1.2;opacity:.9}
+.js .lab .one{stroke-dasharray:1;stroke-dashoffset:1;animation:oneline 4.2s cubic-bezier(.45,0,.25,1) 1.5s infinite}
+@keyframes oneline{0%{stroke-dashoffset:1}48%{stroke-dashoffset:0}76%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.lab .scr{animation-delay:2.4s}.js .lab .glass{animation-delay:2s}
+.lab{margin:0 auto 30px}
+@media (prefers-reduced-motion:reduce){.js .lab .one{animation:none;stroke-dashoffset:0}}
+.lab .scr,.js .lab .glass{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+@keyframes onefade{0%,28%{opacity:0}44%,80%{opacity:1}94%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lab .scr,.js .lab .glass{opacity:1;animation:none}}
+.lab path.wall{stroke:#e4f0e0;stroke-width:.8;opacity:0;stroke-linecap:butt;animation:wallin 1.2s ease 1.2s forwards}
+@keyframes wallin{to{opacity:.42}}
+.lab .cover{fill:#000;stroke:none}
+@media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.42;animation:none}}
+/* logo hero più piccolo e netto */
+.print{width:min(78%,340px);margin:0 auto 28px!important}
+.print .nozzle{height:1px;box-shadow:none}
+.phead .back img{width:min(50%,180px)}
+/* CAD sul monitor */
+.js .lab .cad path,.lab .cad path{stroke-dasharray:none;stroke-dashoffset:0;animation:none;stroke-width:1;opacity:.85}
+.lab .cad{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+.lab .cad .cadu{stroke:#e4f0e0;opacity:.45}
+.lab .cad text{font:500 6px "Space Grotesk","Inter",sans-serif;fill:#e4f0e0;opacity:.5;animation:none}
+@media (prefers-reduced-motion:reduce){.lab .cad{opacity:1;animation:none}}
+/* logo nello schermo, disegno più grande */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab{width:min(100%,980px);margin:6px auto 34px}
+.lab .scrlogo{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+@media (prefers-reduced-motion:reduce){.lab .scrlogo{opacity:1;animation:none}}
+@media (max-width:600px){.lab{width:calc(100% + 28px);max-width:none;margin-left:-14px;margin-right:-14px}}
+/* disegno una sola volta, poi si muovono solo CAD e stampante */
+.js .lab .one{animation:onedraw 2.8s cubic-bezier(.45,0,.25,1) 1s forwards}
+@keyframes onedraw{to{stroke-dashoffset:0}}
+.lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:0;animation:labs 1s ease 3s forwards}
+.lab .prt path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none;stroke-width:1;opacity:.9}
+.lab .prt .pp{opacity:.8}
+@keyframes phead{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@media (prefers-reduced-motion:reduce){.js .lab .one{animation:none;stroke-dashoffset:0}.lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:1;animation:none}.lab .ph2{animation:none}}
+.js .lab .one{stroke-dasharray:1.3 1.3;stroke-dashoffset:1.3}
+/* filo dalle bobine e bobine che girano */
+.lab .fil,.lab .spk path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none;stroke-width:1}
+
+.lab .fil,.lab .spk{opacity:0;animation:labs 1s ease 3s forwards}
+.lab .spk path{opacity:.8}
+.lab .spk path{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lab .fil,.lab .spk{opacity:1;animation:none}.lab .spk path{animation:none}}
+/* filo verde che produce il pezzo */
+.lab .fil{stroke:var(--g)!important;stroke-width:1.4!important;opacity:1;stroke-dasharray:4 3!important;animation:labs 1s ease 3s forwards,flow .6s linear infinite!important}
+@keyframes flow{to{stroke-dashoffset:-7}}
+.lab .prt .pf{fill:rgba(57,255,20,.35);stroke:none}
+.lab .prt .ext{stroke:var(--g);stroke-width:1.6;opacity:1}
+@media (prefers-reduced-motion:reduce){.lab .fil{animation:none!important;opacity:1}}
+.lab .prt .lay{stroke:var(--g);stroke-width:2.2;opacity:1}
+.lab .prt .arm path{opacity:.95}
+.lab .cad text{font-size:5.5px;letter-spacing:.08em}
+.print{width:min(60%,240px)!important}
+.lab .fil{stroke-dasharray:none!important;animation:labs 1s ease 3s forwards!important}
+/* logo: solo dissolvenza morbida, niente stampa a strati */
+.js .print img,.js .print.done img{clip-path:none!important;opacity:0;animation:logoin .9s ease .15s forwards!important}
+.print .nozzle,.js .print .nozzle{display:none!important}
+@keyframes logoin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .print img{opacity:1;animation:none!important}}
+/* correzioni: pulsanti subito, mattoni tenui, pausa fuori schermo, telefono solo monitor */
+.hero .lead{animation:fadeup .6s ease .2s forwards!important}
+.hero .btn{animation:fadeup .6s ease .35s forwards!important}
+.lab{margin:34px auto 0}
+.lab path.wall{animation:wallin2 1.2s ease 1.2s forwards}
+@keyframes wallin2{to{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.2}}
+.lab.off *{animation-play-state:paused!important}
+@media (max-width:600px){.lab{overflow:hidden;width:100%;margin-left:0;margin-right:0}}
