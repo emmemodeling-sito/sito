@@ -262,3 +262,9 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .cad .cadu{stroke:#e4f0e0;opacity:.45}
 .lab .cad text{font:500 6px "Space Grotesk","Inter",sans-serif;fill:#e4f0e0;opacity:.5;animation:none}
 @media (prefers-reduced-motion:reduce){.lab .cad{opacity:1;animation:none}}
+/* logo nello schermo, disegno più grande */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab{width:min(100%,980px);margin:6px auto 34px}
+.lab .scrlogo{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+@media (prefers-reduced-motion:reduce){.lab .scrlogo{opacity:1;animation:none}}
+@media (max-width:600px){.lab{width:calc(100% + 28px);max-width:none;margin-left:-14px;margin-right:-14px}}

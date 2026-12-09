@@ -171,7 +171,7 @@ var P=[],N=28,i,a;function ring(r,z){var o=[];for(i=0;i<=N;i++){a=i/N*Math.PI*2;
 ring(1,0);ring(1,.22);ring(.56,.22);ring(.56,.75);ring(.3,.75);ring(.3,0);
 var L=[];[0,Math.PI/2,Math.PI,3*Math.PI/2].forEach(function(t){var c=Math.cos(t),s=Math.sin(t);L.push([[c,s,0],[c,s,.22]],[[.56*c,.56*s,.22],[.56*c,.56*s,.75]]);});
 for(i=0;i<4;i++){a=i/4*Math.PI*2+.785;var c=Math.cos(a)*.78,s=Math.sin(a)*.78,h=[];for(var k=0;k<=12;k++){var b=k/12*Math.PI*2;h.push([c+.08*Math.cos(b),s+.08*Math.sin(b),.22]);}P.push(h);}
-var cx=260,cy=104,S=44,tilt=-1.1;
+var cx=100,cy=88,S=36,tilt=-1.1;
 function pr(p,t){var x0=p[0],y0=p[1]*Math.cos(tilt)-(p[2]-.37)*Math.sin(tilt),z0=p[1]*Math.sin(tilt)+(p[2]-.37)*Math.cos(tilt);
 var x=x0*Math.cos(t)+z0*Math.sin(t),y2=y0+.25*(z0*Math.cos(t)-x0*Math.sin(t));return (cx+x*S).toFixed(1)+' '+(cy+y2*S).toFixed(1);}
 function draw(t){var d='';P.forEach(function(o){d+='M'+o.map(function(p){return pr(p,t);}).join('L');});
