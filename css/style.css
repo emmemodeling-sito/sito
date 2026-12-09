@@ -182,3 +182,20 @@ section h2::before{content:none!important}
 }
 /* Scia verde sotto il dito (telefono e tablet) */
 #trail{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+
+/* Dicono di noi */
+.rstat{display:flex;align-items:center;gap:20px;margin:0 0 32px}
+.rbig{font:700 clamp(3rem,9vw,4.5rem)/1 "Space Grotesk","Inter",sans-serif;color:var(--g);text-shadow:0 0 24px rgba(57,255,20,.35)}
+.rtx{color:var(--txt);font-size:1rem;line-height:1.4}.rtx strong{color:#fff}
+.rgrid{columns:3 280px;column-gap:14px}
+.rc{break-inside:avoid;margin:0 0 14px;padding:18px 20px;border:1px solid var(--l);border-radius:12px;background:#07080a;transition:border-color .3s}
+.rc:hover{border-color:rgba(57,255,20,.5)}
+.rc blockquote{margin:0 0 12px;color:var(--txt);font-size:.9rem;line-height:1.6}
+.rc figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rn{font:600 .85rem "Space Grotesk","Inter",sans-serif;color:#fff}
+.rn::after{content:" ✓";color:var(--g);font-size:.75rem}
+.rd{color:var(--m);font-size:.72rem;white-space:nowrap}
+.rgrid:not(.open) .rc:nth-child(n+10){display:none}
+.rnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.rnav .btn{cursor:pointer;margin:0;font-family:inherit}button.btn{border:0}
+@media (max-width:640px){.rgrid:not(.open) .rc:nth-child(n+7){display:none}.rnav .btn{flex:1 1 100%;text-align:center}}

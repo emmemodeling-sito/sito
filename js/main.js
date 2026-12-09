@@ -239,3 +239,15 @@
   document.addEventListener('touchcancel', function () { down = false; }, opt);
   // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
+
+/* Recensioni: mostra tutte */
+(function () {
+  var g = document.getElementById('rgrid'), b = document.querySelector('.rmore'); if (!g || !b) return;
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var open = g.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Mostra meno' : label;
+    if (!open) document.getElementById('recensioni').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
