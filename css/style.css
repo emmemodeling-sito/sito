@@ -274,7 +274,14 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:0;animation:labs 1s ease 3s forwards}
 .lab .prt path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none;stroke-width:1;opacity:.9}
 .lab .prt .pp{opacity:.8}
-.lab .ph2{animation:phead 1.4s ease-in-out 3.2s infinite alternate}
 @keyframes phead{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
 @media (prefers-reduced-motion:reduce){.js .lab .one{animation:none;stroke-dashoffset:0}.lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:1;animation:none}.lab .ph2{animation:none}}
 .js .lab .one{stroke-dasharray:1.3 1.3;stroke-dashoffset:1.3}
+/* filo dalle bobine e bobine che girano */
+.lab .fil,.lab .spk path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none;stroke-width:1}
+.lab .fil{stroke:#e4f0e0;opacity:.55}
+.lab .fil,.lab .spk{opacity:0;animation:labs 1s ease 3s forwards}
+.lab .spk path{opacity:.8}
+.lab .spk path{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lab .fil,.lab .spk{opacity:1;animation:none}.lab .spk path{animation:none}}
