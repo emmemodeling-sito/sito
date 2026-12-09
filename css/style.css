@@ -220,12 +220,12 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 /* cursore normale */
 @media (hover:hover) and (pointer:fine){html,body{cursor:auto}a,button,.btn,.card,.im button,label,summary{cursor:pointer}#lb{cursor:default}}
 /* Disegno CAD del laboratorio sotto il logo */
-.lab{display:block;width:min(100%,560px);height:auto;margin:-8px auto 30px;overflow:visible}
+.lab{display:block;width:min(100%,640px);height:auto;margin:-8px auto 30px;overflow:visible}
 .lab path{fill:none;stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .lab .dim path{stroke:#8a9a88;opacity:.35;stroke-dasharray:4 3}
 .lab text{font:500 7px "Space Grotesk","Inter",sans-serif;letter-spacing:.12em;fill:#8a9a88;opacity:0;animation:labt .6s ease 4.2s forwards}
-.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .17s)}
-.js .lab .ph path{animation-delay:calc(1.7s + 10 * .17s)}
+.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .13s)}
+.js .lab .ph path{animation-delay:calc(1.7s + 16 * .13s)}
 .js .lab .dim path{opacity:0;animation:labt .8s ease 4s forwards}
 .lab .ph{animation:head 6s ease-in-out 4.6s infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
