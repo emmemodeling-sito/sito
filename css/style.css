@@ -291,3 +291,5 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .prt .pf{fill:rgba(57,255,20,.35);stroke:none}
 .lab .prt .ext{stroke:var(--g);stroke-width:1.6;opacity:1}
 @media (prefers-reduced-motion:reduce){.lab .fil{animation:none!important;opacity:1}}
+.lab .prt .lay{stroke:var(--g);stroke-width:2.2;opacity:1}
+.lab .prt .arm path{opacity:.95}

@@ -179,8 +179,15 @@ L.forEach(function(l){d+='M'+pr(l[0],t)+'L'+pr(l[1],t);});el.setAttribute('d',d)
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(.6);return;}
 var t0=performance.now();(function f(n){draw((n-t0)/2600);requestAnimationFrame(f);})(t0);})();
 
-/* stampante: il pezzo cresce a strati */
+/* stampante: strato per strato, poi l'asse Z sale; stampa il pezzo del CAD */
 (function(){var r=document.querySelector('.lab .pcr');if(!r)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var ex=document.getElementById('ext'),hd=document.querySelector('.lab .ph2'),fl=document.getElementById('fil');var T=9000,t0=performance.now()+3200;(function f(n){var k=Math.max(0,n-t0)%T/T,h=Math.min(1,k/.82);h=Math.floor(h*14)/14*42;
-r.setAttribute('y',164-h);r.setAttribute('height',h);var o=12*Math.sin(Math.max(0,n-t0)/300);if(ex)ex.setAttribute('d','M'+(590+o).toFixed(1)+' 114V'+(164-h).toFixed(1));if(hd)hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');if(fl)fl.setAttribute('d','M700 96C700 40 '+(620+o).toFixed(1)+' 40 '+(590+o).toFixed(1)+' 98');requestAnimationFrame(f);})(t0);})();
+var arm=document.getElementById('arm'),hd=document.getElementById('ph2'),fl=document.getElementById('fil'),ly=document.getElementById('lay');
+var L=30,TL=300,HOLD=1800,T=L*TL+HOLD;
+function set(h,o,p){var z=50-h;r.setAttribute('y',164-h);r.setAttribute('height',h);
+arm.setAttribute('transform','translate(0 '+z.toFixed(1)+')');hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');
+fl.setAttribute('d','M700 96C700 '+(40+z*.6).toFixed(1)+' '+(620+o).toFixed(1)+' '+(40+z*.6).toFixed(1)+' '+(590+o).toFixed(1)+' '+(98+z).toFixed(1));
+if(p===null)ly.setAttribute('d','');else{var w=h<10?22:12;ly.setAttribute('d','M'+(590-w)+' '+(164-h)+'H'+(590+o).toFixed(1));}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(30,0,null);return;}
+var t0=performance.now()+3200;(function f(n){var t=Math.max(0,n-t0)%T;
+if(t<L*TL){var k=Math.floor(t/TL),ph=(t%TL)/TL,w=(k<9?22:12);set(k+1,-w+2*w*ph,ph);}else set(L,0,null);
+requestAnimationFrame(f);})(t0);})();
