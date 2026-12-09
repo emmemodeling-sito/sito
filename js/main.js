@@ -182,5 +182,5 @@ var t0=performance.now();(function f(n){draw((n-t0)/2600);requestAnimationFrame(
 /* stampante: il pezzo cresce a strati */
 (function(){var r=document.querySelector('.lab .pcr');if(!r)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var hd=document.querySelector('.lab .ph2'),fl=document.getElementById('fil');var T=9000,t0=performance.now()+3200;(function f(n){var k=Math.max(0,n-t0)%T/T,h=Math.min(1,k/.82);h=Math.floor(h*14)/14*42;
-r.setAttribute('y',164-h);r.setAttribute('height',h);var o=26*Math.sin(Math.max(0,n-t0)/450);if(hd)hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');if(fl)fl.setAttribute('d','M700 96C700 40 '+(620+o).toFixed(1)+' 40 '+(590+o).toFixed(1)+' 98');requestAnimationFrame(f);})(t0);})();
+var ex=document.getElementById('ext'),hd=document.querySelector('.lab .ph2'),fl=document.getElementById('fil');var T=9000,t0=performance.now()+3200;(function f(n){var k=Math.max(0,n-t0)%T/T,h=Math.min(1,k/.82);h=Math.floor(h*14)/14*42;
+r.setAttribute('y',164-h);r.setAttribute('height',h);var o=12*Math.sin(Math.max(0,n-t0)/300);if(ex)ex.setAttribute('d','M'+(590+o).toFixed(1)+' 114V'+(164-h).toFixed(1));if(hd)hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');if(fl)fl.setAttribute('d','M700 96C700 40 '+(620+o).toFixed(1)+' 40 '+(590+o).toFixed(1)+' 98');requestAnimationFrame(f);})(t0);})();
