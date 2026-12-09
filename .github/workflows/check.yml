@@ -11,6 +11,8 @@ jobs:
             echo "== $h"; dig +short A $h @8.8.8.8; dig +short CNAME $h @8.8.8.8
           done
           echo "== MX"; dig +short MX emmemodeling.com @8.8.8.8
+          echo "== AAAA"; dig +short AAAA emmemodeling.com @8.8.8.8; dig +short AAAA www.emmemodeling.com @8.8.8.8
+          echo "== CAA"; dig +short CAA emmemodeling.com @8.8.8.8
           for u in http://www.emmemodeling.com https://www.emmemodeling.com http://emmemodeling.com; do
             echo "== $u"; curl -s -o /dev/null -w "%{http_code} -> %{redirect_url}\n" --max-time 20 "$u" || echo "errore"
           done
