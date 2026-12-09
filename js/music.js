@@ -109,26 +109,43 @@
 
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
+    unlockTag();
     if (playing) { stop(); remember('off'); } else { start(); remember('on'); }
   });
 
-  // Avvio all'accesso: i browser bloccano l'audio finché l'utente non interagisce,
-  // quindi se è bloccato parte al primo tocco, clic o tasto premuto.
-  var GESTURES = ['pointerdown', 'keydown', 'touchend'];
+  // iPhone: suona anche con l'interruttore silenzioso (Safari 17+)
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  // iPhone più vecchi: un <audio> muto avviato durante il tocco sblocca l'audio
+  var SILENT = 'data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNvMgAAAAhmcmVlAAAAGm1kYXQhEAUgpBv/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+  function unlockTag() {
+    try { var a = new Audio(SILENT); a.setAttribute('playsinline', ''); var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+
+  // Avvio all'accesso: i browser bloccano l'audio finché l'utente non tocca la pagina.
+  // Su iPhone vale solo un tocco "completo" (touchend/click), quindi riproviamo a ogni
+  // tocco finché l'audio non è davvero partito.
+  var GESTURES = ['touchend', 'click', 'keydown'];
   function onGesture(e) {
     if (e && btn.contains(e.target)) { unbind(); return; }
-    unbind();
-    if (!playing && !muted()) start();
+    if (muted()) { unbind(); return; }
+    if (!ctx) init();
+    unlockTag();
+    var r = ctx.resume();
+    if (!playing) start();
+    var check = function () { if (ctx.state === 'running') unbind(); };
+    if (r && r.then) r.then(check, function () {}); else check();
   }
+  function bind() { GESTURES.forEach(function (g) { document.addEventListener(g, onGesture, true); }); }
   function unbind() { GESTURES.forEach(function (g) { document.removeEventListener(g, onGesture, true); }); }
+
   if (!muted()) {
-    start();
-    setTimeout(function () {
-      if (ctx && ctx.state !== 'running') {
-        playing = false; ui(); clearInterval(timer);
-        GESTURES.forEach(function (g) { document.addEventListener(g, onGesture, true); });
-      }
-    }, 300);
+    try { init(); } catch (e) {}
+    if (ctx && ctx.state === 'running') start();
+    else {
+      bind();
+      // Alcuni browser desktop permettono l'avvio: proviamo comunque
+      if (ctx) ctx.resume().then(function () { if (ctx.state === 'running' && !playing) { start(); unbind(); } }, function () {});
+    }
   }
-  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) stop(); });
+  if (ctx) ctx.onstatechange = function () { if (ctx.state !== 'running' && playing && !document.hidden) { playing = false; ui(); } };
 })();
