@@ -127,7 +127,7 @@ footer p{margin:4px 0}
   .pr .im.wide{grid-template-columns:1fr 1fr}
   .pr .im.wide button:last-child{grid-column:1 / -1}
 }
-@media (max-width:480px){.btn.ghost{margin:10px 0 0}nav .w{gap:14px}nav a{font-size:.72rem;letter-spacing:.06em}nav a[href="#metodo"]{display:none}}
+@media (max-width:480px){.btn.ghost{margin:10px 0 0}nav .w{gap:14px}nav a{font-size:.72rem;letter-spacing:.06em}nav a[href="#metodo"],nav a[href="index.html#metodo"],nav a[href="index.html#servizi"]{display:none}nav .w{gap:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.btn,.srv li,.im img{transition:none}.rv{opacity:1;transform:none}.js .print img{clip-path:none;animation:none}.print .nozzle,#fx{display:none}.hero .btn,.type.on::after,.im button::after{animation:none!important}section h2::after{width:40px;transition:none}}
 .js .print.done img{clip-path:none;animation:none}
 .js .print.done .nozzle{display:none}
