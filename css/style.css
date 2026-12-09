@@ -294,3 +294,4 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .prt .lay{stroke:var(--g);stroke-width:2.2;opacity:1}
 .lab .prt .arm path{opacity:.95}
 .lab .cad text{font-size:5.5px;letter-spacing:.08em}
+.print{width:min(60%,240px)!important}

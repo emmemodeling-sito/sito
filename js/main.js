@@ -182,7 +182,7 @@ var t0=performance.now();(function f(n){draw((n-t0)/2600);requestAnimationFrame(
 /* stampante: strato per strato, poi l'asse Z sale; stampa il pezzo del CAD */
 (function(){var r=document.querySelector('.lab .pcr');if(!r)return;
 var arm=document.getElementById('arm'),hd=document.getElementById('ph2'),fl=document.getElementById('fil'),ly=document.getElementById('lay');
-var L=30,TL=650,HOLD=2500,T=L*TL+HOLD;
+var L=30,TL=1300,HOLD=4000,T=L*TL+HOLD;
 function set(h,o,p){var z=50-h;r.setAttribute('y',164-h);r.setAttribute('height',h);
 arm.setAttribute('transform','translate(0 '+z.toFixed(1)+')');hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');
 fl.setAttribute('d','M700 96C700 '+(40+z*.6).toFixed(1)+' '+(620+o).toFixed(1)+' '+(40+z*.6).toFixed(1)+' '+(590+o).toFixed(1)+' '+(98+z).toFixed(1));
@@ -191,3 +191,23 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(30,0,null);return
 var t0=performance.now()+3200;(function f(n){var t=Math.max(0,n-t0)%T;
 if(t<L*TL){var k=Math.floor(t/TL),ph=(t%TL)/TL,w=(k<9?22:12);set(k+1,-w+2*w*ph,ph);}else set(L,0,null);
 requestAnimationFrame(f);})(t0);})();
+
+/* schermo orizzontale: vista esplosa 3D dello stesso pezzo con le viti */
+(function(){var el=document.getElementById('cadx');if(!el)return;
+var N=32,i,a;function ring(r,z,cx,cy,n){var o=[];n=n||N;for(i=0;i<=n;i++){a=i/n*Math.PI*2;o.push([(cx||0)+r*Math.cos(a),(cy||0)+r*Math.sin(a),z]);}return o;}
+var part=[ring(1,0),ring(1,.22),ring(.56,.22),ring(.56,.75),ring(.3,.75),ring(.3,0)],ls=[];
+[0,Math.PI/2,Math.PI,3*Math.PI/2].forEach(function(t){var c=Math.cos(t),s=Math.sin(t);ls.push([[c,s,0],[c,s,.22]],[[.56*c,.56*s,.22],[.56*c,.56*s,.75]]);});
+var holes=[];for(i=0;i<4;i++){a=i/4*Math.PI*2+.785;holes.push([Math.cos(a)*.78,Math.sin(a)*.78]);}
+holes.forEach(function(h){part.push(ring(.08,.22,h[0],h[1],12));});
+var cx=267,cy=112,S=46,tilt=1.05,rot=.55;
+function pr(p){var x=p[0]*Math.cos(rot)-p[1]*Math.sin(rot),y=p[0]*Math.sin(rot)+p[1]*Math.cos(rot),z=p[2]-.35;
+return (cx+x*S).toFixed(1)+' '+(cy+(y*Math.cos(tilt)-z*Math.sin(tilt))*S).toFixed(1);}
+function poly(o){return 'M'+o.map(pr).join('L');}
+function draw(e){var d='';part.forEach(function(o){d+=poly(o);});ls.forEach(function(l){d+='M'+pr(l[0])+'L'+pr(l[1]);});
+var up=.22+.12+e*.55;holes.forEach(function(h){var x=h[0],y=h[1];
+d+=poly(ring(.13,up+.3,x,y,12))+poly(ring(.13,up+.38,x,y,12))+poly(ring(.07,up,x,y,10))+poly(ring(.07,up+.3,x,y,10));
+d+='M'+pr([x-.13,y,up+.3])+'L'+pr([x-.13,y,up+.38])+'M'+pr([x+.13,y,up+.3])+'L'+pr([x+.13,y,up+.38]);
+d+='M'+pr([x-.07,y,up])+'L'+pr([x-.07,y,up+.3])+'M'+pr([x+.07,y,up])+'L'+pr([x+.07,y,up+.3]);
+if(e>.05)d+='M'+pr([x,y,.22])+'L'+pr([x,y,up]);});el.setAttribute('d',d);}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return;}
+var t0=performance.now();(function f(n){var k=((n-t0)/7000)%1,e=k<.4?k/.4:k<.6?1:k<.95?1-(k-.6)/.35:0;e=e*e*(3-2*e);draw(e);requestAnimationFrame(f);})(t0);})();
