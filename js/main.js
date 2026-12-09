@@ -146,7 +146,7 @@
   if (!matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
-  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 450, HEAD = 10, dpr = 1, down = false;
+  var ctx = c.getContext('2d'), pts = [], sparks = [], prev = 0, running = false, LIFE = 450, HEAD = 10, dpr = 1, down = false;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
@@ -166,6 +166,13 @@
       }
     }
     pts.push({ x: x, y: y, t: now });
+    // scintille che si staccano dalla testa
+    var mvx = last ? x - last.x : 0, mvy = last ? y - last.y : 0, nsp = last ? Math.min(3, 1 + Math.floor(Math.hypot(mvx, mvy) / 10)) : 4;
+    for (var q = 0; q < nsp && sparks.length < 140; q++) {
+      var ang = Math.random() * Math.PI * 2, sp = 0.4 + Math.random() * 1.8;
+      sparks.push({ x: x, y: y, vx: Math.cos(ang) * sp - mvx * 0.06, vy: Math.sin(ang) * sp - mvy * 0.06 - 0.4,
+        t: now, life: 450 + Math.random() * 450, r: 0.8 + Math.random() * 1.8 });
+    }
     if (pts.length > 70) pts.splice(0, pts.length - 70);
     if (!running) { running = true; requestAnimationFrame(draw); }
   }
@@ -184,9 +191,19 @@
   function draw(now) {
     follow();
     ctx.clearRect(0, 0, innerWidth, innerHeight);
+    var dt = prev ? Math.min(3, (now - prev) / 16.7) : 1; prev = now;
+    // scintille: cadono con un po' di gravità e si spengono
+    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 8;
+    for (var j = sparks.length - 1; j >= 0; j--) {
+      var sk = sparks[j], age = (now - sk.t) / sk.life;
+      if (age >= 1) { sparks.splice(j, 1); continue; }
+      sk.vy += 0.09 * dt; sk.vx *= 0.985; sk.x += sk.vx * dt; sk.y += sk.vy * dt;
+      ctx.fillStyle = 'rgba(' + Math.round(57 + 180 * (1 - age)) + ',255,' + Math.round(20 + 150 * (1 - age)) + ',' + (1 - age).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(sk.x, sk.y, sk.r * (1 - age * 0.6), 0, 6.283); ctx.fill();
+    }
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
     var n = pts.length;
-    if (!n) { if (down) { requestAnimationFrame(draw); return; } running = false; return; }
+    if (!n) { if (down || sparks.length) { requestAnimationFrame(draw); return; } running = false; prev = 0; return; }
     var head = pts[n - 1], hk = Math.max(0, 1 - (now - head.t) / LIFE);
     // coda: nastro che si assottiglia e sfuma dalla testa alla fine
     ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 14;
