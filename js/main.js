@@ -13,18 +13,47 @@
     document.querySelectorAll('section .w, .pr').forEach(function (el) { el.classList.add('rv'); o.observe(el); });
   }
 
-  // Lightbox immagini progetti
-  var lb = document.getElementById('lb'), last = null;
-  function close() { lb.classList.remove('on'); lb.innerHTML = ''; if (last) last.focus(); }
-  lb.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
-  document.querySelectorAll('.im button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var i = b.querySelector('img'), n = document.createElement('img');
-      last = b; n.src = i.src; n.alt = i.alt;
-      lb.innerHTML = ''; lb.appendChild(n); lb.classList.add('on'); lb.tabIndex = -1; lb.focus();
+  // Lightbox immagini progetti: chiudi, frecce, swipe, contatore
+  var lb = document.getElementById('lb'), last = null, set = [], cur = 0;
+  if (lb) {
+    lb.innerHTML = '';
+    var img = document.createElement('img'), cnt = document.createElement('span');
+    function mk(cls, label, txt) { var x = document.createElement('button'); x.type = 'button'; x.className = cls; x.setAttribute('aria-label', label); x.textContent = txt; lb.appendChild(x); return x; }
+    lb.appendChild(img); cnt.className = 'lbc'; lb.appendChild(cnt);
+    var bx = mk('lbx', 'Chiudi', '×'), bp = mk('lbp', 'Foto precedente', '‹'), bn = mk('lbn', 'Foto successiva', '›');
+    function show(k) {
+      cur = (k + set.length) % set.length; var s = set[cur];
+      img.src = s.src; img.alt = s.alt; cnt.textContent = (cur + 1) + ' / ' + set.length;
+      var multi = set.length > 1; bp.hidden = bn.hidden = cnt.hidden = !multi;
+    }
+    function close() { lb.classList.remove('on'); document.documentElement.style.overflow = ''; if (last) last.focus(); }
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === bx) close(); });
+    bp.addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+    bn.addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); if (set.length > 1) show(cur + 1); else close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === bx ? (bn.hidden ? bx : bn) : bx).focus(); }
     });
-  });
+    var sx = 0, sy = 0;
+    lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+    document.querySelectorAll('.im').forEach(function (g) {
+      var btns = g.querySelectorAll('button');
+      btns.forEach(function (b, k) {
+        b.addEventListener('click', function () {
+          set = Array.prototype.map.call(btns, function (x) { return x.querySelector('img'); });
+          last = b; show(k); lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; bx.focus();
+        });
+      });
+    });
+  }
 })();
 
 /* ===== Animazioni a tema 3D ===== */
@@ -139,113 +168,6 @@
     if (vis && !run) { run = true; requestAnimationFrame(frame); } else if (!vis) run = false;
   }).observe(c);
   requestAnimationFrame(frame);
-})();
-
-/* Scia "meteorite" verde: segue il dito (telefoni) e la freccia del mouse (PC) */
-(function () {
-  var touch = matchMedia('(pointer: coarse)').matches;
-  var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(c);
-  var ctx = c.getContext('2d'), pts = [], sparks = [], prev = 0, running = false, LIFE = touch ? 450 : 380, HEAD = touch ? 10 : 7, dpr = 1, down = false;
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  size(); addEventListener('resize', size);
-  // ultima posizione reale del dito e scroll in quel momento
-  var lx = 0, ly = 0, ls = 0;
-  function push(x, y) {
-    var last = pts[pts.length - 1], now = performance.now();
-    // riempie i salti dei movimenti veloci, così la scia resta continua
-    if (last) {
-      var d = Math.hypot(x - last.x, y - last.y), steps = Math.min(8, Math.floor(d / 12));
-      for (var s = 1; s <= steps; s++) {
-        var f = s / (steps + 1);
-        pts.push({ x: last.x + (x - last.x) * f, y: last.y + (y - last.y) * f, t: last.t + (now - last.t) * f });
-      }
-    }
-    pts.push({ x: x, y: y, t: now });
-    // scintille che si staccano dalla testa
-    var mvx = last ? x - last.x : 0, mvy = last ? y - last.y : 0, nsp = last ? Math.min(3, 1 + Math.floor(Math.hypot(mvx, mvy) / 10)) : 4;
-    for (var q = 0; q < nsp && sparks.length < 140; q++) {
-      var ang = Math.random() * Math.PI * 2, sp = 0.4 + Math.random() * 1.8;
-      sparks.push({ x: x, y: y, vx: Math.cos(ang) * sp - mvx * 0.06, vy: Math.sin(ang) * sp - mvy * 0.06 - 0.4,
-        t: now, life: 450 + Math.random() * 450, r: 0.8 + Math.random() * 1.8 });
-    }
-    if (pts.length > 70) pts.splice(0, pts.length - 70);
-    if (!running) { running = true; requestAnimationFrame(draw); }
-  }
-  function onTouch(e) {
-    var t = e.touches && e.touches[0]; if (!t) return;
-    lx = t.clientX; ly = t.clientY; ls = scrollY;
-    push(lx, ly);
-  }
-  // Quando il browser scorre la pagina può smettere di inviare i movimenti del dito:
-  // allora stimiamo la posizione dal movimento della pagina (il dito si muove con il contenuto).
-  function follow() {
-    if (!down) return;
-    var y = ly + (ls - scrollY), last = pts[pts.length - 1];
-    if (!last || Math.abs(last.y - y) > 0.5) push(lx, y);
-  }
-  function draw(now) {
-    follow();
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    var dt = prev ? Math.min(3, (now - prev) / 16.7) : 1; prev = now;
-    // scintille: cadono con un po' di gravità e si spengono
-    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 8;
-    for (var j = sparks.length - 1; j >= 0; j--) {
-      var sk = sparks[j], age = (now - sk.t) / sk.life;
-      if (age >= 1) { sparks.splice(j, 1); continue; }
-      sk.vy += 0.09 * dt; sk.vx *= 0.985; sk.x += sk.vx * dt; sk.y += sk.vy * dt;
-      ctx.fillStyle = 'rgba(' + Math.round(57 + 180 * (1 - age)) + ',255,' + Math.round(20 + 150 * (1 - age)) + ',' + (1 - age).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(sk.x, sk.y, sk.r * (1 - age * 0.6), 0, 6.283); ctx.fill();
-    }
-    while (pts.length && now - pts[0].t > LIFE) pts.shift();
-    var n = pts.length;
-    if (!n) { if (down || sparks.length) { requestAnimationFrame(draw); return; } running = false; prev = 0; return; }
-    var head = pts[n - 1], hk = Math.max(0, 1 - (now - head.t) / LIFE);
-    // coda: nastro che si assottiglia e sfuma dalla testa alla fine
-    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 14;
-    for (var i = 1; i < n; i++) {
-      var p0 = pts[i - 1], p1 = pts[i];
-      var f0 = (i - 1) / (n - 1), f1 = i / (n - 1);
-      var k0 = Math.max(0, 1 - (now - p0.t) / LIFE), k1 = Math.max(0, 1 - (now - p1.t) / LIFE);
-      var w0 = HEAD * Math.pow(f0, 1.4) * k0, w1 = HEAD * Math.pow(f1, 1.4) * k1;
-      var dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-      ctx.fillStyle = 'rgba(' + Math.round(57 + 150 * f1 * f1) + ',255,' + Math.round(20 + 160 * f1 * f1) + ',' + (0.15 + 0.85 * f1 * k1).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.moveTo(p0.x + nx * w0, p0.y + ny * w0); ctx.lineTo(p1.x + nx * w1, p1.y + ny * w1);
-      ctx.lineTo(p1.x - nx * w1, p1.y - ny * w1); ctx.lineTo(p0.x - nx * w0, p0.y - ny * w0);
-      ctx.closePath(); ctx.fill();
-    }
-    // testa luminosa
-    if (down || hk > 0) {
-      var r = HEAD * 1.6 * (down ? 1 : hk);
-      var g = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, r * 2.2);
-      g.addColorStop(0, 'rgba(235,255,225,' + (0.95 * (down ? 1 : hk)) + ')');
-      g.addColorStop(0.3, 'rgba(57,255,20,' + (0.8 * (down ? 1 : hk)) + ')');
-      g.addColorStop(1, 'rgba(57,255,20,0)');
-      ctx.shadowBlur = 0; ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(head.x, head.y, r * 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  var opt = { passive: true, capture: true };
-  document.addEventListener('touchstart', function (e) { pts = []; down = true; onTouch(e); }, opt);
-  document.addEventListener('touchmove', onTouch, opt);
-  addEventListener('scroll', function () { if (down) { follow(); if (!running) { running = true; requestAnimationFrame(draw); } } }, { passive: true });
-  document.addEventListener('touchend', function (e) { if (!e.touches.length) down = false; }, opt);
-  document.addEventListener('touchcancel', function () { down = false; }, opt);
-  // PC: la scia segue la freccia del mouse
-  function onMouse(e) {
-    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-    push(e.clientX, e.clientY);
-  }
-  if (window.PointerEvent) document.addEventListener('pointermove', onMouse, opt);
-  else document.addEventListener('mousemove', onMouse, opt);
-  // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
 
 /* Recensioni: mostra tutte */
