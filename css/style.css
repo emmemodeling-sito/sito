@@ -175,3 +175,8 @@ nav a[aria-current="page"]{color:#fff}
 .eq{height:12px}.eq i{width:2px}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 section h2::before{content:none!important}
+/* Cursore verde (solo computer con mouse) */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url(../img/cursor.svg) 3 2,auto}
+  a,button,.btn,.card,.im button,.music,#lb,label,summary{cursor:url(../img/cursor-hand.svg) 10 3,pointer}
+}
