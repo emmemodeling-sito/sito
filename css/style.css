@@ -296,3 +296,8 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .cad text{font-size:5.5px;letter-spacing:.08em}
 .print{width:min(60%,240px)!important}
 .lab .fil{stroke-dasharray:none!important;animation:labs 1s ease 3s forwards!important}
+/* logo: solo dissolvenza morbida, niente stampa a strati */
+.js .print img,.js .print.done img{clip-path:none!important;opacity:0;animation:logoin .9s ease .15s forwards!important}
+.print .nozzle,.js .print .nozzle{display:none!important}
+@keyframes logoin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .print img{opacity:1;animation:none!important}}
