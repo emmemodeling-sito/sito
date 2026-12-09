@@ -1,0 +1,52 @@
+# Pubblica il sito su Aruba via FTP a ogni modifica del branch main.
+# Prima di usarlo, in GitHub > Settings > Secrets and variables > Actions crea:
+#   FTP_SERVER   (es. ftp.emmemodeling.com)
+#   FTP_USERNAME (utente FTP del pannello Aruba)
+#   FTP_PASSWORD (password FTP)
+# e in "Variables" crea FTP_DIR = cartella di emmemodeling.com sul server (es. /www.emmemodeling.com/).
+# ATTENZIONE: ekoscoatings.it NON deve essere toccato. Senza FTP_DIR la pubblicazione non parte,
+# e la cartella non può essere "/" né contenere "ekoscoatings".
+name: Pubblica su Aruba
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controllo credenziali FTP
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_DIR" ]; then
+            echo "FTP_SERVER o FTP_DIR non configurati: pubblicazione saltata."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          elif [ "$FTP_DIR" = "/" ] || echo "$FTP_DIR" | grep -qi "ekos"; then
+            echo "::error::FTP_DIR=$FTP_DIR non ammesso: deve essere solo la cartella di emmemodeling.com."
+            exit 1
+          elif ! echo "$FTP_DIR" | grep -qi "emmemodeling"; then
+            echo "::error::FTP_DIR deve contenere 'emmemodeling' (es. /www.emmemodeling.com/)."
+            exit 1
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ok == 'true'
+      - name: Carica via FTP
+        if: steps.check.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ vars.FTP_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            _lavori-in-corso/**
+            README.md
