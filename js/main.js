@@ -9,7 +9,7 @@
       es.forEach(function (x) {
         if (x.isIntersecting) { x.target.classList.add('on'); o.unobserve(x.target); }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('section .w, .pr').forEach(function (el) { el.classList.add('rv'); o.observe(el); });
   }
 
