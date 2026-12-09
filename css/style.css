@@ -256,3 +256,9 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .print{width:min(78%,340px);margin:0 auto 28px!important}
 .print .nozzle{height:1px;box-shadow:none}
 .phead .back img{width:min(50%,180px)}
+/* CAD sul monitor */
+.js .lab .cad path,.lab .cad path{stroke-dasharray:none;stroke-dashoffset:0;animation:none;stroke-width:1;opacity:.85}
+.lab .cad{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+.lab .cad .cadu{stroke:#e4f0e0;opacity:.45}
+.lab .cad text{font:500 6px "Space Grotesk","Inter",sans-serif;fill:#e4f0e0;opacity:.5;animation:none}
+@media (prefers-reduced-motion:reduce){.lab .cad{opacity:1;animation:none}}
