@@ -131,3 +131,27 @@ footer p{margin:4px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.btn,.srv li,.im img{transition:none}.rv{opacity:1;transform:none}.js .print img{clip-path:none;animation:none}.print .nozzle,#fx{display:none}.hero .btn,.type.on::after,.im button::after{animation:none!important}section h2::after{width:40px;transition:none}}
 .js .print.done img{clip-path:none;animation:none}
 .js .print.done .nozzle{display:none}
+
+/* Home: anteprima progetti */
+.intro{max-width:640px;margin:0 0 28px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{display:block;text-decoration:none;color:#fff;border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#07080a;transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover,.card:focus-visible{border-color:rgba(57,255,20,.7);transform:translateY(-3px);box-shadow:0 0 22px rgba(57,255,20,.18)}
+.card:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.cv{display:block;position:relative;overflow:hidden}
+.cv img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.card:hover .cv img{transform:scale(1.05)}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(57,255,20,.35) 50%,transparent 60%);transform:translateY(-100%);pointer-events:none}
+.card:hover .cv::after{animation:scan 1.1s ease-out}
+.ct{display:block;padding:12px 14px 2px;font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;line-height:1.3}
+.cs{display:block;padding:0 14px 14px;color:var(--g);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em}
+.more{margin-top:32px}
+
+/* Pagina progetti */
+.phead{padding:48px 0 56px;text-align:center}
+.phead .back img{width:min(60%,220px);height:auto;display:block;margin:0 auto 28px}
+.phead h1{font-family:"Space Grotesk","Inter",sans-serif;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 14px;font-weight:700}
+.phead .lead{margin-bottom:0}
+nav a[aria-current="page"]{color:#fff}
+@media (prefers-reduced-motion:reduce){.card,.cv img{transition:none}.card:hover .cv::after{animation:none}}
+.pp #progetti h2{display:none}.pp #progetti{border-top:0;padding-top:24px}
