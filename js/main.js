@@ -143,7 +143,6 @@
 
 /* Scia "meteorite" verde: segue il dito (telefoni) e la freccia del mouse (PC) */
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var touch = matchMedia('(pointer: coarse)').matches;
   var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
@@ -239,10 +238,13 @@
   document.addEventListener('touchend', function (e) { if (!e.touches.length) down = false; }, opt);
   document.addEventListener('touchcancel', function () { down = false; }, opt);
   // PC: la scia segue la freccia del mouse
-  document.addEventListener('mousemove', function (e) {
+  function onMouse(e) {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
     push(e.clientX, e.clientY);
-  }, { passive: true });
+  }
+  if (window.PointerEvent) document.addEventListener('pointermove', onMouse, opt);
+  else document.addEventListener('mousemove', onMouse, opt);
   // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
 
