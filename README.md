@@ -4,7 +4,8 @@ Sito statico di Emme Modeling (progettazione e modellazione 3D).
 
 - `index.html`, `css/`, `js/`, `img/`, `fonts/`: il sito.
 - `_lavori-in-corso/`: pagina temporanea "nuovo sito in arrivo" (non viene pubblicata).
-- `.github/workflows/deploy.yml`: pubblica su Aruba via FTP a ogni push su `main`.
+- Pubblicazione: GitHub Pages dal branch `main` (dominio in `CNAME`). DNS su Aruba: record A verso GitHub Pages, CNAME `www` verso `emmemodeling-sito.github.io`.
+- `.github/workflows/deploy.yml`: pubblicazione FTP su Aruba, solo manuale (per un eventuale hosting futuro).
 
 ## Configurazione pubblicazione
 In GitHub > Settings > Secrets and variables > Actions:

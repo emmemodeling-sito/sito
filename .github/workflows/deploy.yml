@@ -6,9 +6,9 @@
 # Variabile opzionale FTP_DIR (default "/", la radice dello spazio web di emmemodeling.com).
 # ATTENZIONE: ekoscoatings.it NON deve essere toccato: il server FTP deve contenere "emmemodeling".
 name: Pubblica su Aruba
+# Disattivato in automatico: il sito ora è pubblicato con GitHub Pages.
+# Si può ancora avviare a mano (Actions > Pubblica su Aruba > Run workflow) se un giorno si compra un hosting Aruba.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 jobs:
   deploy:
