@@ -141,12 +141,13 @@
   requestAnimationFrame(frame);
 })();
 
-/* Scia "meteorite" verde che segue il dito mentre si scorre (telefoni) */
+/* Scia "meteorite" verde: segue il dito (telefoni) e la freccia del mouse (PC) */
 (function () {
-  if (!matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var touch = matchMedia('(pointer: coarse)').matches;
   var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
-  var ctx = c.getContext('2d'), pts = [], sparks = [], prev = 0, running = false, LIFE = 450, HEAD = 10, dpr = 1, down = false;
+  var ctx = c.getContext('2d'), pts = [], sparks = [], prev = 0, running = false, LIFE = touch ? 450 : 380, HEAD = touch ? 10 : 7, dpr = 1, down = false;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
@@ -237,6 +238,11 @@
   addEventListener('scroll', function () { if (down) { follow(); if (!running) { running = true; requestAnimationFrame(draw); } } }, { passive: true });
   document.addEventListener('touchend', function (e) { if (!e.touches.length) down = false; }, opt);
   document.addEventListener('touchcancel', function () { down = false; }, opt);
+  // PC: la scia segue la freccia del mouse
+  document.addEventListener('mousemove', function (e) {
+    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+    push(e.clientX, e.clientY);
+  }, { passive: true });
   // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
 
