@@ -199,9 +199,7 @@ section h2::before{content:none!important}
 .rnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .rnav .btn{cursor:pointer;margin:0;font-family:inherit}button.btn{border:0}
 @media (max-width:640px){.rgrid:not(.open) .rc:nth-child(n+7){display:none}.rnav .btn{flex:1 1 100%;text-align:center}}
-nav a[href="progetti.html"]{color:var(--g);padding:6px 12px;border:1px solid var(--g);border-radius:6px;animation:pglow 2.6s ease-in-out infinite}
+nav a[href="progetti.html"]{color:#fff;font-weight:700;padding:6px 12px;border:2px solid var(--g);border-radius:6px;background:rgba(57,255,20,.14);box-shadow:0 0 12px rgba(57,255,20,.75),0 0 26px rgba(57,255,20,.35),inset 0 0 8px rgba(57,255,20,.35);text-shadow:0 0 8px rgba(57,255,20,.8)}
 nav a[href="progetti.html"]:hover{color:#000;background:var(--g)}
-@keyframes pglow{0%,100%{box-shadow:0 0 4px rgba(57,255,20,.25)}50%{box-shadow:0 0 14px rgba(57,255,20,.65),inset 0 0 6px rgba(57,255,20,.2)}}
 @media (max-width:480px){nav a[href="progetti.html"]{padding:4px 7px}nav .w{gap:10px}nav a{font-size:.68rem;letter-spacing:.03em}}
-@media (prefers-reduced-motion:reduce){nav a[href="progetti.html"]{animation:none;box-shadow:0 0 10px rgba(57,255,20,.45)}}
 @media (max-width:370px){nav .w{gap:8px}nav a{font-size:.62rem}}
