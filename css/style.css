@@ -86,11 +86,11 @@ footer p{margin:4px 0}
 /* Logo "stampato" a strati, con l'ugello che sale */
 .print{position:relative;width:min(100%,480px);margin:0 auto 36px!important}
 .print img{margin:0!important;width:100%}
-.js .print img{clip-path:inset(100% 0 0 0);animation:layer 2.2s steps(28,end) .3s forwards}
-.print .nozzle{position:absolute;left:-4%;right:-4%;height:2px;bottom:0;background:var(--g);box-shadow:0 0 12px var(--g),0 0 28px rgba(57,255,20,.6);opacity:0}
+.js .print img{clip-path:inset(0 0 100% 0);animation:layer 2.2s steps(28,end) .3s forwards}
+.print .nozzle{position:absolute;left:-4%;right:-4%;height:2px;top:0;background:var(--g);box-shadow:0 0 12px var(--g),0 0 28px rgba(57,255,20,.6);opacity:0}
 .js .print .nozzle{animation:nozzle 2.2s steps(28,end) .3s forwards}
 @keyframes layer{to{clip-path:inset(0 0 0 0)}}
-@keyframes nozzle{0%{bottom:0;opacity:1}96%{opacity:1}100%{bottom:100%;opacity:0}}
+@keyframes nozzle{0%{top:0;opacity:1}96%{opacity:1}100%{top:100%;opacity:0}}
 /* Testo che si scrive come una riga di comando */
 .type.on::after{content:"_";color:var(--g);animation:blink 1s steps(1) infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
