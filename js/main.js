@@ -182,7 +182,7 @@ var t0=performance.now();(function f(n){draw((n-t0)/2600);requestAnimationFrame(
 /* stampante: strato per strato, poi l'asse Z sale; stampa il pezzo del CAD */
 (function(){var r=document.querySelector('.lab .pcr');if(!r)return;
 var arm=document.getElementById('arm'),hd=document.getElementById('ph2'),fl=document.getElementById('fil'),ly=document.getElementById('lay');
-var L=30,TL=300,HOLD=1800,T=L*TL+HOLD;
+var L=30,TL=650,HOLD=2500,T=L*TL+HOLD;
 function set(h,o,p){var z=50-h;r.setAttribute('y',164-h);r.setAttribute('height',h);
 arm.setAttribute('transform','translate(0 '+z.toFixed(1)+')');hd.setAttribute('transform','translate('+o.toFixed(1)+' 0)');
 fl.setAttribute('d','M700 96C700 '+(40+z*.6).toFixed(1)+' '+(620+o).toFixed(1)+' '+(40+z*.6).toFixed(1)+' '+(590+o).toFixed(1)+' '+(98+z).toFixed(1));
