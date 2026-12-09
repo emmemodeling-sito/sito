@@ -141,8 +141,6 @@
     var time = (now - t0) / 1000, small = W < 700;
     ctx.clearRect(0, 0, W, H);
     grid();
-    // un solo solido, lento e discreto, come un disegno tecnico in sottofondo
-    solid(V, E, small ? W * 0.9 : W * 0.84, small ? H * 0.9 : H * 0.5, small ? 44 : 92, time * 0.08, time * 0.12, small ? 0.22 : 0.3);
     requestAnimationFrame(frame);
   }
   size();

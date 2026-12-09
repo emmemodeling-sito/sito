@@ -212,10 +212,23 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .print .nozzle{height:1px;box-shadow:0 0 6px rgba(57,255,20,.6)}
 .js .print .nozzle{animation:nozzle 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
 .type::after,.type.on::after{content:none!important}
-.hero .lead{opacity:0;animation:fadeup .8s ease 1.7s forwards}
-.hero .btn{opacity:0;animation:fadeup .8s ease 1.95s forwards!important}
+.hero .lead{opacity:0;animation:fadeup .8s ease 3.4s forwards}
+.hero .btn{opacity:0;animation:fadeup .8s ease 3.6s forwards!important}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cv::after,.im button::after{content:none!important}
 @media (prefers-reduced-motion:reduce){.hero .lead,.hero .btn{opacity:1;animation:none!important}}
 /* cursore normale */
 @media (hover:hover) and (pointer:fine){html,body{cursor:auto}a,button,.btn,.card,.im button,label,summary{cursor:pointer}#lb{cursor:default}}
+/* Disegno CAD del laboratorio sotto il logo */
+.lab{display:block;width:min(100%,560px);height:auto;margin:-8px auto 30px;overflow:visible}
+.lab path{fill:none;stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.lab .dim path{stroke:#8a9a88;opacity:.35;stroke-dasharray:4 3}
+.lab text{font:500 7px "Space Grotesk","Inter",sans-serif;letter-spacing:.12em;fill:#8a9a88;opacity:0;animation:labt .6s ease 4.2s forwards}
+.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .17s)}
+.js .lab .ph path{animation-delay:calc(1.7s + 10 * .17s)}
+.js .lab .dim path{opacity:0;animation:labt .8s ease 4s forwards}
+.lab .ph{animation:head 6s ease-in-out 4.6s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes labt{to{opacity:.35}}
+@keyframes head{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
+@media (prefers-reduced-motion:reduce){.js .lab path{animation:none!important;stroke-dashoffset:0!important}.lab .dim path,.lab text{opacity:.35;animation:none}.lab .ph{animation:none}}
