@@ -141,38 +141,59 @@
   requestAnimationFrame(frame);
 })();
 
-/* Scia verde che segue il dito mentre si scorre (telefoni) */
+/* Scia "meteorite" verde che segue il dito mentre si scorre (telefoni) */
 (function () {
   if (!matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
-  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 450, dpr = 1;
+  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 380, HEAD = 9, dpr = 1, down = false;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   size(); addEventListener('resize', size);
-  function add(e) {
-    var t = e.touches && e.touches[0]; if (!t) return;
-    pts.push({ x: t.clientX, y: t.clientY, t: performance.now() });
-    if (pts.length > 60) pts.shift();
+  function push(x, y) {
+    pts.push({ x: x, y: y, t: performance.now() });
+    if (pts.length > 40) pts.shift();
     if (!running) { running = true; requestAnimationFrame(draw); }
   }
+  function onTouch(e) { var t = e.touches && e.touches[0]; if (t) push(t.clientX, t.clientY); }
   function draw(now) {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
-    if (pts.length < 2) { running = pts.length > 0; if (running) requestAnimationFrame(draw); return; }
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 16;
-    for (var i = 1; i < pts.length; i++) {
-      var k = 1 - (now - pts[i].t) / LIFE;
-      ctx.strokeStyle = 'rgba(57,255,20,' + (k * 0.9).toFixed(3) + ')';
-      ctx.lineWidth = 2 + k * 8;
-      ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+    var n = pts.length;
+    if (!n) { running = false; return; }
+    var head = pts[n - 1], hk = Math.max(0, 1 - (now - head.t) / LIFE);
+    // coda: nastro che si assottiglia e sfuma dalla testa alla fine
+    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 14;
+    for (var i = 1; i < n; i++) {
+      var p0 = pts[i - 1], p1 = pts[i];
+      var f0 = (i - 1) / (n - 1), f1 = i / (n - 1);
+      var k0 = Math.max(0, 1 - (now - p0.t) / LIFE), k1 = Math.max(0, 1 - (now - p1.t) / LIFE);
+      var w0 = HEAD * Math.pow(f0, 1.4) * k0, w1 = HEAD * Math.pow(f1, 1.4) * k1;
+      var dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      ctx.fillStyle = 'rgba(' + Math.round(57 + 150 * f1 * f1) + ',255,' + Math.round(20 + 160 * f1 * f1) + ',' + (0.15 + 0.85 * f1 * k1).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(p0.x + nx * w0, p0.y + ny * w0); ctx.lineTo(p1.x + nx * w1, p1.y + ny * w1);
+      ctx.lineTo(p1.x - nx * w1, p1.y - ny * w1); ctx.lineTo(p0.x - nx * w0, p0.y - ny * w0);
+      ctx.closePath(); ctx.fill();
+    }
+    // testa luminosa
+    if (down || hk > 0) {
+      var r = HEAD * 1.6 * (down ? 1 : hk);
+      var g = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, r * 2.2);
+      g.addColorStop(0, 'rgba(235,255,225,' + (0.95 * (down ? 1 : hk)) + ')');
+      g.addColorStop(0.3, 'rgba(57,255,20,' + (0.8 * (down ? 1 : hk)) + ')');
+      g.addColorStop(1, 'rgba(57,255,20,0)');
+      ctx.shadowBlur = 0; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(head.x, head.y, r * 2.2, 0, Math.PI * 2); ctx.fill();
     }
     requestAnimationFrame(draw);
   }
-  addEventListener('touchstart', function (e) { pts = []; add(e); }, { passive: true });
-  addEventListener('touchmove', add, { passive: true });
+  addEventListener('touchstart', function (e) { pts = []; down = true; onTouch(e); }, { passive: true });
+  addEventListener('touchmove', onTouch, { passive: true });
+  addEventListener('touchend', function () { down = false; }, { passive: true });
+  addEventListener('touchcancel', function () { down = false; }, { passive: true });
+  // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
