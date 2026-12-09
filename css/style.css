@@ -268,3 +268,13 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab .scrlogo{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
 @media (prefers-reduced-motion:reduce){.lab .scrlogo{opacity:1;animation:none}}
 @media (max-width:600px){.lab{width:calc(100% + 28px);max-width:none;margin-left:-14px;margin-right:-14px}}
+/* disegno una sola volta, poi si muovono solo CAD e stampante */
+.js .lab .one{animation:onedraw 2.8s cubic-bezier(.45,0,.25,1) 1s forwards}
+@keyframes onedraw{to{stroke-dashoffset:0}}
+.lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:0;animation:labs 1s ease 3s forwards}
+.lab .prt path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none;stroke-width:1;opacity:.9}
+.lab .prt .pp{opacity:.8}
+.lab .ph2{animation:phead 1.4s ease-in-out 3.2s infinite alternate}
+@keyframes phead{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@media (prefers-reduced-motion:reduce){.js .lab .one{animation:none;stroke-dashoffset:0}.lab .scr,.js .lab .glass,.lab .scrlogo,.lab .cad,.lab .prt{opacity:1;animation:none}.lab .ph2{animation:none}}
+.js .lab .one{stroke-dasharray:1.3 1.3;stroke-dashoffset:1.3}
