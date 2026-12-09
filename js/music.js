@@ -104,8 +104,11 @@
     btn.classList.toggle('on', playing);
     btn.querySelector('.ml').textContent = playing ? 'Musica on' : 'Musica';
   }
-  function muted() { try { return sessionStorage.getItem('emme-music') === 'off'; } catch (e) { return false; } }
-  function remember(v) { try { sessionStorage.setItem('emme-music', v); } catch (e) {} }
+  // La musica riparte a ogni apertura della pagina (la scelta "spento" vale solo finché resti sulla pagina)
+  var userOff = false;
+  try { sessionStorage.removeItem('emme-music'); } catch (e) {}
+  function muted() { return userOff; }
+  function remember(v) { userOff = (v === 'off'); }
 
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
@@ -124,7 +127,7 @@
   // Avvio all'accesso: i browser bloccano l'audio finché l'utente non tocca la pagina.
   // Su iPhone vale solo un tocco "completo" (touchend/click), quindi riproviamo a ogni
   // tocco finché l'audio non è davvero partito.
-  var GESTURES = ['touchend', 'click', 'keydown'];
+  var GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
   function onGesture(e) {
     if (e && btn.contains(e.target)) { unbind(); return; }
     if (muted()) { unbind(); return; }
