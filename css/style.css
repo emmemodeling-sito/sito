@@ -206,3 +206,16 @@ section h2::before{content:none!important}
 nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lead,.phead .lead{text-wrap:balance}
 #lb{background:rgba(3,4,5,.97)}
+
+/* ===== Hero più moderno ===== */
+.js .print img{animation:layer 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.print .nozzle{height:1px;box-shadow:0 0 6px rgba(57,255,20,.6)}
+.js .print .nozzle{animation:nozzle 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.type::after,.type.on::after{content:none!important}
+.hero .lead{opacity:0;animation:fadeup .8s ease 1.7s forwards}
+.hero .btn{opacity:0;animation:fadeup .8s ease 1.95s forwards!important}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cv::after,.im button::after{content:none!important}
+@media (prefers-reduced-motion:reduce){.hero .lead,.hero .btn{opacity:1;animation:none!important}}
+/* cursore normale */
+@media (hover:hover) and (pointer:fine){html,body{cursor:auto}a,button,.btn,.card,.im button,label,summary{cursor:pointer}#lb{cursor:default}}

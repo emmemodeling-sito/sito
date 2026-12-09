@@ -64,17 +64,6 @@
   var pr = document.querySelector('.print');
   if (pr) setTimeout(function () { pr.classList.add('done'); }, reduce ? 0 : 2700);
 
-  // Testo "digitato" sotto al logo
-  var t = document.querySelector('.type');
-  if (t && !reduce) {
-    var full = t.getAttribute('data-t'), i = 0;
-    t.textContent = ''; t.classList.add('on');
-    setTimeout(function step() {
-      t.textContent = full.slice(0, ++i);
-      if (i < full.length) setTimeout(step, 38);
-    }, 2500);
-  }
-
   // Metodo: le fasi si accendono in sequenza quando entrano nello schermo
   var steps = document.querySelectorAll('.steps li');
   if (steps.length && 'IntersectionObserver' in window) {
@@ -130,34 +119,30 @@
       var r = rot(v, ax, ay), k = 4 / (4 + r[2]);
       return [cx + r[0]*s*k, cy + r[1]*s*k, r[2]];
     });
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 0.75;
     edges.forEach(function (e) {
       var A = P[e[0]], B = P[e[1]], depth = (A[2] + B[2]) / 2;
       ctx.strokeStyle = 'rgba(57,255,20,' + (alpha * (0.55 - depth * 0.18)).toFixed(3) + ')';
       ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
     });
-    ctx.fillStyle = 'rgba(57,255,20,' + (alpha * 0.8) + ')';
-    P.forEach(function (q) { ctx.fillRect(q[0]-1, q[1]-1, 2, 2); });
   }
-  function grid(time) {
-    var hz = H * 0.62, rows = 14, off = (time * 0.04) % 1;
-    for (var r = 0; r < rows; r++) {
-      var z = (r + off) / rows, y = hz + (H - hz) * z * z;
-      ctx.strokeStyle = 'rgba(57,255,20,' + (0.04 + z * 0.16).toFixed(3) + ')';
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    for (var k = -12; k <= 12; k++) {
-      ctx.strokeStyle = 'rgba(57,255,20,0.08)';
-      ctx.beginPath(); ctx.moveTo(W/2 + k * 18, hz); ctx.lineTo(W/2 + k * W * 0.12, H); ctx.stroke();
+  // Sfondo tecnico: griglia fine statica che sfuma ai bordi (stile tavola CAD)
+  function grid() {
+    var step = W < 700 ? 28 : 36, cx = W / 2, cy = H * 0.45, R = Math.max(W, H) * 0.6;
+    for (var x = (cx % step); x < W; x += step) for (var y = (cy % step); y < H; y += step) {
+      var d = Math.hypot(x - cx, y - cy) / R, a = Math.max(0, 0.22 * (1 - d * d));
+      if (a < 0.01) continue;
+      ctx.fillStyle = 'rgba(200,255,190,' + a.toFixed(3) + ')';
+      ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
     }
   }
   function frame(now) {
     if (!run) return;
     var time = (now - t0) / 1000, small = W < 700;
     ctx.clearRect(0, 0, W, H);
-    grid(time);
-    solid(V, E, small ? W*0.86 : W*0.15, H*0.32, small ? 34 : 70, time*0.35, time*0.5, small ? 0.6 : 1);
-    solid(CV, CE, small ? W*0.12 : W*0.86, H*0.55, small ? 22 : 48, time*0.5+1, -time*0.4, small ? 0.5 : 0.85);
+    grid();
+    // un solo solido, lento e discreto, come un disegno tecnico in sottofondo
+    solid(V, E, small ? W * 0.9 : W * 0.84, small ? H * 0.9 : H * 0.5, small ? 44 : 92, time * 0.08, time * 0.12, small ? 0.22 : 0.3);
     requestAnimationFrame(frame);
   }
   size();
