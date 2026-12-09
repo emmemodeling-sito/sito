@@ -29,3 +29,5 @@ jobs:
             curl -s -o /dev/null -w "%{http_code} $u -> %{redirect_url}\n" --max-time 20 "$u" || echo "errore $u"
           done
           curl -sL --max-time 20 https://www.emmemodeling.com/ | grep -o '<link rel="canonical"[^>]*>\|<meta name="robots"[^>]*>\|SEO:START' || true
+          for u in https://www.emmemodeling.com/sitemap https://www.emmemodeling.com/progetti https://www.emmemodeling.com/progetti.html; do echo "== $u"; curl -sL --max-time 20 "$u" | grep -o '<title>[^<]*\|<link rel="canonical"[^>]*>' || true; done
+          curl -s --max-time 20 https://www.emmemodeling.com/sitemap.xml | grep -o '<loc>[^<]*</loc>'
