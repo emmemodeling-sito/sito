@@ -13,3 +13,10 @@ In GitHub > Settings > Secrets and variables > Actions:
 - Variabile opzionale `FTP_DIR`: cartella sul server (default `/`, radice dello spazio web). `FTP_SERVER` deve essere quello di emmemodeling.com (es. `ftp.emmemodeling.com`).
 
 **Vincolo: ekoscoatings.it non va mai toccato.** Il workflow si ferma se il server FTP non è quello di emmemodeling.com o se riguarda ekoscoatings. Se l'account Aruba ospita anche ekoscoatings.it, usare un utente FTP limitato alla sola cartella di emmemodeling.com.
+
+## SEO e indicizzazione
+- **Configurazione unica: `seo.json`** (titoli, descrizioni, immagini social, robots/noindex, codici di verifica Google Search Console e Bing, dati aziendali, profilo Google Business, indirizzo).
+- `tools/seo.py build` genera in ogni pagina il blocco tra `<!-- SEO:START -->` e `<!-- SEO:END -->` (title, description, robots, canonical, Open Graph, Twitter/X, JSON-LD), le immagini WebP/AVIF con `<picture>`, `sitemap.xml` (con immagini) e `robots.txt`. Non modificare a mano quel blocco.
+- `tools/seo.py check` segnala metadati mancanti o duplicati, lunghezze, H1, alt, link interni rotti, JSON-LD e sitemap non validi.
+- Il workflow `.github/workflows/seo.yml` esegue build + check a ogni push su `main` e committa da solo le modifiche (`[seo-bot]`). Una nuova pagina `.html` entra in sitemap automaticamente; per escluderla: `"robots": "noindex"` o `"sitemap": false` in `seo.json`.
+- `_config.yml` evita che README, `seo.json` e `tools/` vengano pubblicati su GitHub Pages.

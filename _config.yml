@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): file del repository da NON pubblicare sul sito.
+# Le cartelle che iniziano con "_" o "." (es. _lavori-in-corso, .github) sono già escluse.
+exclude:
+  - README.md
+  - seo.json
+  - tools/

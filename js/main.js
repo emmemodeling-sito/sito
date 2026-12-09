@@ -23,7 +23,7 @@
     var bx = mk('lbx', 'Chiudi', '×'), bp = mk('lbp', 'Foto precedente', '‹'), bn = mk('lbn', 'Foto successiva', '›');
     function show(k) {
       cur = (k + set.length) % set.length; var s = set[cur];
-      img.src = s.src; img.alt = s.alt; cnt.textContent = (cur + 1) + ' / ' + set.length;
+      img.src = s.currentSrc || s.src; img.alt = s.alt; cnt.textContent = (cur + 1) + ' / ' + set.length;
       var multi = set.length > 1; bp.hidden = bn.hidden = cnt.hidden = !multi;
     }
     function close() { lb.classList.remove('on'); document.documentElement.style.overflow = ''; if (last) last.focus(); }

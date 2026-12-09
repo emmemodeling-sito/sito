@@ -154,7 +154,7 @@ footer p{margin:4px 0}
 .phead .lead{margin-bottom:0}
 nav a[aria-current="page"]{color:#fff}
 @media (prefers-reduced-motion:reduce){.card,.cv img{transition:none}.card:hover .cv::after{animation:none}}
-.pp #progetti h2{display:none}.pp #progetti{border-top:0;padding-top:24px}
+.pp #progetti h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.pp #progetti{border-top:0;padding-top:24px}
 
 section h2::before{content:none!important}
 /* Cursore verde (solo computer con mouse) */
@@ -206,3 +206,16 @@ section h2::before{content:none!important}
 nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lead,.phead .lead{text-wrap:balance}
 #lb{background:rgba(3,4,5,.97)}
+
+/* SEO: immagini WebP/AVIF senza cambiare il layout, breadcrumb e link nel footer */
+picture{display:contents}
+.crumbs ol{list-style:none;margin:0 0 22px;padding:0;display:flex;justify-content:center;gap:8px;font-size:.75rem;color:var(--m);letter-spacing:.06em}
+.crumbs li+li::before{content:"/";margin-right:8px;opacity:.6}
+.crumbs a{color:var(--m);text-decoration:none}
+.crumbs a:hover{color:var(--g)}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 0 14px}
+.fnav a{color:var(--m);text-decoration:none}
+.fnav a:hover{color:var(--g)}
+nav.crumbs,nav.fnav{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;z-index:auto}
+.crumbs li{font-family:"Space Grotesk","Inter",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}

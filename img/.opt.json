@@ -1,0 +1,254 @@
+{
+ "img/audi-tt-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "2bf35d662ab4d776d1c2db22d5dc9836bb4fb5ae"
+ },
+ "img/audi-tt-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "212e07b4f5dd7828141ab1a6361adabcc8a7b680"
+ },
+ "img/audi-tt-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "91d20a83a3cba4569d7a4586c198f22e8b757545"
+ },
+ "img/audi-tt-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "06fbd462c883e8c85ef273595f56186fcbe6e850"
+ },
+ "img/bocchetta-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "a33858d7d46ad53279e4948f7202564d7c31ee14"
+ },
+ "img/bocchetta-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "4459b509fb3ba35f562a28ea37b783aa682a00f9"
+ },
+ "img/bocchetta-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "ebe25c83c09867d6c0fb9f83843172eb4283b067"
+ },
+ "img/bocchetta-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "936421d6a2a97606c6f2cb7fdef25836c49b0abe"
+ },
+ "img/case-rpi-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "006f5a5c0ec3f9145d1b2d066da5612ef95eeb9b"
+ },
+ "img/case-rpi-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "0dd9631341625ea145a1f6e1c0afcdf45b375904"
+ },
+ "img/case-rpi-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "ec57c43701ac40c307840e4329cf18c5c4f21370"
+ },
+ "img/coniglio-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "ec415fdb4daefdf3fc6a460d2c7a8c8bb1b8db23"
+ },
+ "img/coniglio-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "48de8fb1462a1e53bc2acf2b1eccbc196aa6c172"
+ },
+ "img/coniglio-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "9c56f798975c96756eac7ccb098dfc1d181750c9"
+ },
+ "img/coniglio-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "4022365a59aff7b26e892a9e8c4698e1b30e7f07"
+ },
+ "img/elfbar-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "190bce0b5e4e1f32b05e964736a20fb9aad901c1"
+ },
+ "img/elfbar-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "35b00731fddb8c9db31e5884354dbc471638dd88"
+ },
+ "img/elfbar-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "6cc017989a4411ed35fb1550425a81f174562e51"
+ },
+ "img/logo.png": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "a4f9104e4c3f222f97ec34e19d3562bd79381aeb"
+ },
+ "img/midland-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "a5334f5febe989a53a97182685c249789ad83573"
+ },
+ "img/midland-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "d4eab99a92d2ae21da31cbf55ccf6f1b97a2f472"
+ },
+ "img/onepiece-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "c0410378271799e85a9d466e86aa59106bd645ff"
+ },
+ "img/onepiece-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "49799291c1c3b2297c0fe9d9ddae3d5814b2b8ff"
+ },
+ "img/onepiece-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "47d29499f81f6f39a322d00ee91b2e24662a7c25"
+ },
+ "img/onepiece-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "1828f84f96f4094f19b227f8e38a325800528755"
+ },
+ "img/panda-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "928b12ccf3aed407acbfc2993371a031b6c09156"
+ },
+ "img/panda-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "b65c8e6b741b518ebd8c4e8fc3bab4591957ddf9"
+ },
+ "img/panda-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "2612c717c45aed37644cb370d3063205db497e09"
+ },
+ "img/panda-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "2088780e6b1506d996dedc9ad4ac151b5fb5a9c2"
+ },
+ "img/rotor-sip-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "625f6d7bad1cf2644906099f787f3355f06133ef"
+ },
+ "img/rotor-sip-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "697af6bb5235844137d0a440ac505ffd478bf53d"
+ },
+ "img/rotor-sip-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "07e995645c01d029678ae7a39bca3c080c39aebb"
+ },
+ "img/tazzina-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "6927bc79bee8392bba15e751a6e1b33b66e3fae0"
+ },
+ "img/tazzina-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "26739bc609148a837d0fd815023e37d907f3cda4"
+ },
+ "img/tazzina-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "ad28c45ce74a695a23cd14a5e6f3f3c708602203"
+ },
+ "img/tazzina-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "cb16cb1cfed0dd10b9e0394c74c212c46415c1cd"
+ }
+}

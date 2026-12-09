@@ -24,3 +24,8 @@ jobs:
           echo "== titolo"; curl -sL --max-time 20 http://www.emmemodeling.com | grep -o '<title>[^<]*' || true
           echo "== js online"; J=$(curl -sL --max-time 20 https://www.emmemodeling.com/ | grep -o 'main.js?v=[0-9]*' | head -1); echo "$J"
           curl -sL --max-time 20 "https://www.emmemodeling.com/js/$J" | grep -c "pointermove" || true
+          echo "== SEO online"
+          for u in https://www.emmemodeling.com/robots.txt https://www.emmemodeling.com/sitemap.xml https://www.emmemodeling.com/progetti.html https://www.emmemodeling.com/recensioni.html https://www.emmemodeling.com/pagina-inesistente https://www.emmemodeling.com/README.html https://www.emmemodeling.com/seo.json https://emmemodeling.com/progetti.html https://www.emmemodeling.com/img/logo.avif; do
+            curl -s -o /dev/null -w "%{http_code} $u -> %{redirect_url}\n" --max-time 20 "$u" || echo "errore $u"
+          done
+          curl -sL --max-time 20 https://www.emmemodeling.com/ | grep -o '<link rel="canonical"[^>]*>\|<meta name="robots"[^>]*>\|SEO:START' || true

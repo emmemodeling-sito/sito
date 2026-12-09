@@ -1,0 +1,96 @@
+{
+  "_info": "Configurazione SEO centrale. Dopo una modifica, il workflow 'SEO' (o: python3 tools/seo.py build) aggiorna meta tag, dati strutturati, sitemap.xml e robots.txt di tutte le pagine. Lasciare vuoti i campi senza dati reali.",
+  "site": {
+    "base_url": "https://www.emmemodeling.com",
+    "name": "Emme Modeling",
+    "lang": "it",
+    "locale": "it_IT",
+    "title_separator": " · ",
+    "default_image": "/img/og-image.jpg",
+    "default_image_alt": "Emme Modeling, You ask. I create.",
+    "twitter_site": ""
+  },
+  "verification": {
+    "_info": "Incollare SOLO il valore content=\"...\" fornito da Google Search Console / Bing Webmaster Tools. Vuoto = nessun tag.",
+    "google": "",
+    "bing": ""
+  },
+  "organization": {
+    "legal_name": "",
+    "vat_id": "",
+    "slogan": "You ask. I create.",
+    "description": "Laboratorio di progettazione digitale specializzato in modellazione 3D e sviluppo di prodotti per la stampa 3D: modelli personalizzati, reverse engineering, scansione 3D e prototipi.",
+    "email": "emmemodeling@gmail.com",
+    "telephone": "+39 346 072 5499",
+    "logo": "/img/icon-512.png",
+    "image": "/img/og-image.jpg",
+    "same_as": [
+      "https://www.instagram.com/emme.modeling",
+      "https://www.facebook.com/p/Emme-Modeling-61576348984690/",
+      "https://www.tiktok.com/@maico3131",
+      "https://t.me/Maico31",
+      "https://makerworld.com/@emmemodeling",
+      "https://cults3d.com/@Maico31"
+    ],
+    "knows_about": ["Modellazione 3D", "Progettazione CAD", "Stampa 3D", "Reverse engineering", "Scansione 3D", "Prototipazione"],
+    "services": [
+      {"name": "Modellazione 3D e progettazione di prodotti", "description": "Progettazione CAD di oggetti e prodotti, dal concept al modello pronto per la stampa 3D."},
+      {"name": "Modelli 3D personalizzati", "description": "Modelli su misura realizzati a partire da foto, misure o disegni del cliente."},
+      {"name": "Componenti, accessori e oggetti funzionali", "description": "Supporti, ricambi, alloggiamenti e accessori progettati per adattarsi a spazi e componenti reali."},
+      {"name": "Modifiche e adattamenti di modelli esistenti", "description": "Adattamento di modelli e componenti esistenti alle esigenze del cliente."},
+      {"name": "Reverse engineering e scansione 3D", "description": "Ricostruzione digitale di componenti originali, anche tramite scansione 3D."},
+      {"name": "Prototipazione e preparazione alla produzione", "description": "Ottimizzazione di geometrie, spessori e tolleranze per la stampa 3D e la produzione."}
+    ],
+    "_local_info": "Compilare SOLO con dati reali. Se 'address.locality' è compilato, viene generato anche il dato strutturato LocalBusiness. google_business_url = link del profilo Google Business (es. https://maps.app.goo.gl/...). area_served = elenco di aree realmente servite (es. [\"Italia\"]).",
+    "google_business_url": "",
+    "area_served": [],
+    "address": {
+      "street": "",
+      "postal_code": "",
+      "locality": "",
+      "region": "",
+      "country": "IT"
+    },
+    "opening_hours": []
+  },
+  "pages": {
+    "index.html": {
+      "path": "/",
+      "title": "Progettazione e modellazione 3D per la stampa 3D · Emme Modeling",
+      "description": "Modelli 3D su misura pronti per la stampa 3D: progettazione CAD, reverse engineering, scansione 3D, ricambi e prototipi. Preventivo rapido su WhatsApp.",
+      "og_title": "Emme Modeling · You ask. I create.",
+      "og_description": "Hub di progettazione e modellazione 3D: modelli personalizzati, reverse engineering e prototipi pronti per la stampa 3D.",
+      "image": "/img/og-image.jpg",
+      "image_alt": "Emme Modeling, You ask. I create.",
+      "schema_type": "WebPage",
+      "home": true
+    },
+    "progetti.html": {
+      "title": "Progetti di modellazione 3D e reverse engineering · Emme Modeling",
+      "description": "Ricostruzioni 3D, reverse engineering, ricambi e accessori auto su misura, espositori e product design: i progetti di Emme Modeling pronti per la stampa 3D.",
+      "og_title": "Progetti di modellazione 3D · Emme Modeling",
+      "image": "/img/og-progetti.jpg",
+      "image_alt": "Progetti di modellazione 3D di Emme Modeling: bocchetta con manometro, fanali Panda 4x4, frontale Midland, lampada tazzina",
+      "schema_type": "CollectionPage",
+      "breadcrumb": "Progetti",
+      "projects_selector": "article.pr"
+    },
+    "recensioni.html": {
+      "title": "Recensioni dei clienti · Emme Modeling, modellazione 3D",
+      "description": "Cosa dicono i clienti di Emme Modeling: 75 recensioni su Facebook, 100% positive, per la progettazione e modellazione 3D per stampa 3D.",
+      "og_title": "Recensioni dei clienti · Emme Modeling",
+      "image": "/img/og-recensioni.jpg",
+      "image_alt": "Emme Modeling, recensioni dei clienti",
+      "schema_type": "WebPage",
+      "breadcrumb": "Recensioni"
+    },
+    "404.html": {
+      "title": "Pagina non trovata · Emme Modeling",
+      "description": "La pagina che cerchi non esiste o è stata spostata.",
+      "robots": "noindex, follow",
+      "sitemap": false,
+      "canonical": false
+    }
+  },
+  "exclude": ["_lavori-in-corso/", "tools/"]
+}

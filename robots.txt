@@ -1,3 +1,5 @@
+# Generato da tools/seo.py (configurazione in seo.json)
 User-agent: *
 Allow: /
+
 Sitemap: https://www.emmemodeling.com/sitemap.xml
