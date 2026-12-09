@@ -238,3 +238,13 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .js .lab .glass{opacity:0;animation:labs 1s ease 2.4s forwards}
 @keyframes labs{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lab .scr,.js .lab .glass{opacity:1;animation:none}}
+/* disegno a linea continua, in loop */
+.lab .one{stroke-width:1.2;opacity:.9}
+.js .lab .one{stroke-dasharray:1;stroke-dashoffset:1;animation:oneline 4.2s cubic-bezier(.45,0,.25,1) 1.5s infinite}
+@keyframes oneline{0%{stroke-dashoffset:1}48%{stroke-dashoffset:0}76%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.lab .scr{animation-delay:2.4s}.js .lab .glass{animation-delay:2s}
+.lab{margin:0 auto 30px}
+@media (prefers-reduced-motion:reduce){.js .lab .one{animation:none;stroke-dashoffset:0}}
+.lab .scr,.js .lab .glass{opacity:0;animation:onefade 4.2s ease 1.5s infinite}
+@keyframes onefade{0%,28%{opacity:0}44%,80%{opacity:1}94%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lab .scr,.js .lab .glass{opacity:1;animation:none}}
