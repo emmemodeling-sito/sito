@@ -180,3 +180,11 @@ section h2::before{content:none!important}
   html,body{cursor:url(../img/cursor.svg) 3 2,auto}
   a,button,.btn,.card,.im button,.music,#lb,label,summary{cursor:url(../img/cursor-hand.svg) 10 3,pointer}
 }
+/* Indicatore di scroll verde (telefono e tablet) */
+.sbar{display:none}
+@media (pointer:coarse){
+  .sbar{display:block;position:fixed;top:60px;right:3px;bottom:12px;width:4px;z-index:14;pointer-events:none;opacity:0;transition:opacity .4s}
+  .sbar.on{opacity:1;transition:opacity .1s}
+  .sbar i{position:absolute;left:0;right:0;top:0;height:60px;border-radius:4px;background:var(--g);box-shadow:0 0 10px rgba(57,255,20,.8),0 0 22px rgba(57,255,20,.4)}
+  .sbar::before{content:"";position:absolute;inset:0;border-radius:4px;background:rgba(57,255,20,.12)}
+}

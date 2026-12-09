@@ -140,3 +140,22 @@
   }).observe(c);
   requestAnimationFrame(frame);
 })();
+
+/* Indicatore di scroll verde sui telefoni */
+(function () {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  var bar = document.createElement('div'); bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true');
+  var th = document.createElement('i'); bar.appendChild(th); document.body.appendChild(bar);
+  var hide = null, ticking = false;
+  function draw() {
+    ticking = false;
+    var doc = document.documentElement, max = doc.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    var track = bar.clientHeight, size = Math.max(40, track * innerHeight / doc.scrollHeight);
+    th.style.height = size + 'px';
+    th.style.transform = 'translateY(' + ((track - size) * Math.min(1, scrollY / max)) + 'px)';
+    bar.classList.add('on');
+    clearTimeout(hide); hide = setTimeout(function () { bar.classList.remove('on'); }, 1200);
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+})();
