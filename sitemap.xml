@@ -9,7 +9,7 @@
     <image:image><image:loc>https://www.emmemodeling.com/img/tazzina-4.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.emmemodeling.com/progetti.html</loc>
+    <loc>https://www.emmemodeling.com/progetti</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-2.jpg</image:loc></image:image>
@@ -48,7 +48,11 @@
     <image:image><image:loc>https://www.emmemodeling.com/img/onepiece-4.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.emmemodeling.com/recensioni.html</loc>
+    <loc>https://www.emmemodeling.com/recensioni</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.emmemodeling.com/sitemap</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

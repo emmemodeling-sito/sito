@@ -19,4 +19,6 @@ In GitHub > Settings > Secrets and variables > Actions:
 - `tools/seo.py build` genera in ogni pagina il blocco tra `<!-- SEO:START -->` e `<!-- SEO:END -->` (title, description, robots, canonical, Open Graph, Twitter/X, JSON-LD), le immagini WebP/AVIF con `<picture>`, `sitemap.xml` (con immagini) e `robots.txt`. Non modificare a mano quel blocco.
 - `tools/seo.py check` segnala metadati mancanti o duplicati, lunghezze, H1, alt, link interni rotti, JSON-LD e sitemap non validi.
 - Il workflow `.github/workflows/seo.yml` esegue build + check a ogni push su `main` e committa da solo le modifiche (`[seo-bot]`). Una nuova pagina `.html` entra in sitemap automaticamente; per escluderla: `"robots": "noindex"` o `"sitemap": false` in `seo.json`.
+- URL puliti: le pagine si raggiungono senza `.html` (`/progetti`, `/recensioni`, `/sitemap`); canonical, sitemap e link interni usano solo quelli. GitHub Pages serve `/progetti` dal file `progetti.html`. `check` segnala come errore ogni link interno con `.html`.
+- `sitemap.html` (= `/sitemap`, "Mappa del sito"): la lista è generata da `seo.py` tra `<!-- MAPPA:START -->` e `<!-- MAPPA:END -->` e si aggiorna da sola quando si aggiungono o tolgono pagine o progetti.
 - `_config.yml` evita che README, `seo.json` e `tools/` vengano pubblicati su GitHub Pages.

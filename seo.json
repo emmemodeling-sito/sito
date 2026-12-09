@@ -32,14 +32,39 @@
       "https://makerworld.com/@emmemodeling",
       "https://cults3d.com/@Maico31"
     ],
-    "knows_about": ["Modellazione 3D", "Progettazione CAD", "Stampa 3D", "Reverse engineering", "Scansione 3D", "Prototipazione"],
+    "knows_about": [
+      "Modellazione 3D",
+      "Progettazione CAD",
+      "Stampa 3D",
+      "Reverse engineering",
+      "Scansione 3D",
+      "Prototipazione"
+    ],
     "services": [
-      {"name": "Modellazione 3D e progettazione di prodotti", "description": "Progettazione CAD di oggetti e prodotti, dal concept al modello pronto per la stampa 3D."},
-      {"name": "Modelli 3D personalizzati", "description": "Modelli su misura realizzati a partire da foto, misure o disegni del cliente."},
-      {"name": "Componenti, accessori e oggetti funzionali", "description": "Supporti, ricambi, alloggiamenti e accessori progettati per adattarsi a spazi e componenti reali."},
-      {"name": "Modifiche e adattamenti di modelli esistenti", "description": "Adattamento di modelli e componenti esistenti alle esigenze del cliente."},
-      {"name": "Reverse engineering e scansione 3D", "description": "Ricostruzione digitale di componenti originali, anche tramite scansione 3D."},
-      {"name": "Prototipazione e preparazione alla produzione", "description": "Ottimizzazione di geometrie, spessori e tolleranze per la stampa 3D e la produzione."}
+      {
+        "name": "Modellazione 3D e progettazione di prodotti",
+        "description": "Progettazione CAD di oggetti e prodotti, dal concept al modello pronto per la stampa 3D."
+      },
+      {
+        "name": "Modelli 3D personalizzati",
+        "description": "Modelli su misura realizzati a partire da foto, misure o disegni del cliente."
+      },
+      {
+        "name": "Componenti, accessori e oggetti funzionali",
+        "description": "Supporti, ricambi, alloggiamenti e accessori progettati per adattarsi a spazi e componenti reali."
+      },
+      {
+        "name": "Modifiche e adattamenti di modelli esistenti",
+        "description": "Adattamento di modelli e componenti esistenti alle esigenze del cliente."
+      },
+      {
+        "name": "Reverse engineering e scansione 3D",
+        "description": "Ricostruzione digitale di componenti originali, anche tramite scansione 3D."
+      },
+      {
+        "name": "Prototipazione e preparazione alla produzione",
+        "description": "Ottimizzazione di geometrie, spessori e tolleranze per la stampa 3D e la produzione."
+      }
     ],
     "_local_info": "Compilare SOLO con dati reali. Se 'address.locality' è compilato, viene generato anche il dato strutturato LocalBusiness. google_business_url = link del profilo Google Business (es. https://maps.app.goo.gl/...). area_served = elenco di aree realmente servite (es. [\"Italia\"]).",
     "google_business_url": "",
@@ -63,7 +88,8 @@
       "image": "/img/og-image.jpg",
       "image_alt": "Emme Modeling, You ask. I create.",
       "schema_type": "WebPage",
-      "home": true
+      "home": true,
+      "label": "Home"
     },
     "progetti.html": {
       "title": "Progetti di modellazione 3D e reverse engineering · Emme Modeling",
@@ -73,7 +99,9 @@
       "image_alt": "Progetti di modellazione 3D di Emme Modeling: bocchetta con manometro, fanali Panda 4x4, frontale Midland, lampada tazzina",
       "schema_type": "CollectionPage",
       "breadcrumb": "Progetti",
-      "projects_selector": "article.pr"
+      "projects_selector": "article.pr",
+      "path": "/progetti",
+      "label": "Progetti"
     },
     "recensioni.html": {
       "title": "Recensioni dei clienti · Emme Modeling, modellazione 3D",
@@ -82,15 +110,32 @@
       "image": "/img/og-recensioni.jpg",
       "image_alt": "Emme Modeling, recensioni dei clienti",
       "schema_type": "WebPage",
-      "breadcrumb": "Recensioni"
+      "breadcrumb": "Recensioni",
+      "path": "/recensioni",
+      "label": "Recensioni"
+    },
+    "sitemap.html": {
+      "path": "/sitemap",
+      "label": "Mappa del sito",
+      "title": "Mappa del sito · Emme Modeling",
+      "description": "Mappa del sito di Emme Modeling: tutte le pagine, i servizi di modellazione 3D, i progetti realizzati, le recensioni e i contatti in un’unica pagina.",
+      "og_title": "Mappa del sito · Emme Modeling",
+      "schema_type": "WebPage",
+      "breadcrumb": "Mappa del sito",
+      "html_sitemap": true
     },
     "404.html": {
       "title": "Pagina non trovata · Emme Modeling",
       "description": "La pagina che cerchi non esiste o è stata spostata.",
       "robots": "noindex, follow",
       "sitemap": false,
-      "canonical": false
+      "canonical": false,
+      "path": "/404"
     }
   },
-  "exclude": ["_lavori-in-corso/", "tools/"]
+  "exclude": [
+    "_lavori-in-corso/",
+    "tools/"
+  ],
+  "_info_url": "Gli URL pubblici sono senza .html (GitHub Pages serve /progetti dal file progetti.html). Nei link interni usare sempre /progetti, /recensioni, /sitemap."
 }

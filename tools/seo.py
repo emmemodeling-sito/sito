@@ -95,7 +95,7 @@ def page_path(p, pc):
         return "/"
     if p.endswith("/index.html"):
         return "/" + p[: -len("index.html")]
-    return "/" + p
+    return "/" + p[: -len(".html")]  # GitHub Pages serve /pagina dal file pagina.html
 
 
 def absu(cfg, u):
@@ -481,6 +481,83 @@ def apply_head(cfg, p, src):
     return head + "</head>" + rest, pc
 
 
+# ---------------------------------------------------------------- mappa del sito (HTML)
+MAP_START = "<!-- MAPPA:START · generata da tools/seo.py -->"
+MAP_END = "<!-- MAPPA:END -->"
+
+
+def page_label(pc, src):
+    if pc.get("label"):
+        return pc["label"]
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S)
+    return text_of(h1.group(1)) if h1 else pc["title"]
+
+
+def page_sections(src, href):
+    """Sezioni con id e titolo H2 dentro <main> (escluse quelle già rappresentate altrove)."""
+    main = src.split("<main", 1)[-1]
+    out = []
+    for m in re.finditer(r'<section id="([^"]+)"[^>]*>\s*<div class="w">\s*<h2>(.*?)</h2>', main, re.S):
+        out.append((href + "#" + m.group(1), text_of(m.group(2))))
+    return out
+
+
+def label_for_url(u):
+    known = {"instagram.com": "Instagram", "facebook.com": "Facebook", "tiktok.com": "TikTok", "t.me": "Telegram",
+             "makerworld.com": "MakerWorld", "cults3d.com": "Cults", "wa.me": "WhatsApp"}
+    for k, v in known.items():
+        if k in u:
+            return v
+    return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+
+
+def build_html_map(cfg, confs, srcs, self_page):
+    org = cfg["organization"]
+    pages = [p for p in confs if indexable(confs[p]) and p != self_page]
+    pages.sort(key=lambda p: (confs[p]["url"] != absu(cfg, "/"), confs[p]["url"]))
+    L = [MAP_START, '<h2>Pagine del sito</h2>', '<div class="smap">']
+    for p in pages:
+        pc, src = confs[p], srcs[p]
+        href = page_path(p, pc)
+        L.append('<div class="smc"><h3><a href="%s">%s</a></h3><p>%s</p>' % (esc(href), esc(page_label(pc, src)), esc(pc["description"])))
+        items = []
+        if pc.get("projects_selector"):
+            for pr in extract_projects(src, href):
+                items.append('<li><a href="%s">%s</a>%s</li>' % (esc(pr["url"]), esc(pr["name"]),
+                             ' <span class="smt">%s</span>' % esc(pr["keywords"]) if pr["keywords"] else ""))
+        else:
+            for u, t in page_sections(src, href if href != "/" else "/"):
+                items.append('<li><a href="%s">%s</a></li>' % (esc(u), esc(t)))
+        if items:
+            L.append('<ul>%s</ul>' % "".join(items))
+        L.append('</div>')
+    L.append('</div>')
+    if org.get("services"):
+        L.append('<h2>Servizi</h2>')
+        L.append('<ul class="smap-list">%s</ul>' % "".join(
+            '<li><a href="/#servizi">%s</a><span>%s</span></li>' % (esc(sv["name"]), esc(sv.get("description", ""))) for sv in org["services"]))
+    L.append('<h2>Contatti e profili</h2>')
+    links = []
+    if org.get("telephone"):
+        links.append(('https://wa.me/%s' % re.sub(r"\D", "", org["telephone"]), "WhatsApp"))
+    if org.get("email"):
+        links.append(("mailto:" + org["email"], "Email"))
+    links += [(u, label_for_url(u)) for u in org.get("same_as", [])]
+    if org.get("google_business_url"):
+        links.append((org["google_business_url"], "Google Business"))
+    L.append('<ul class="smap-ext">%s</ul>' % "".join(
+        '<li><a href="%s"%s>%s</a></li>' % (esc(u), "" if u.startswith("mailto:") else ' target="_blank" rel="noopener"', esc(t)) for u, t in links))
+    L.append(MAP_END)
+    return "\n".join(L)
+
+
+def apply_html_map(cfg, confs, srcs):
+    for p, pc in confs.items():
+        if pc.get("html_sitemap") and MAP_START in srcs[p]:
+            block = build_html_map(cfg, confs, srcs, p)
+            srcs[p] = re.sub(re.escape(MAP_START) + r".*?" + re.escape(MAP_END), lambda m: block, srcs[p], flags=re.S)
+
+
 # ---------------------------------------------------------------- sitemap / robots
 def build_sitemap(cfg, confs, srcs):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -518,8 +595,11 @@ def cmd_build():
     man = optimize_images(srcs)
     confs = {}
     for p in pages:
-        s = wrap_pictures(srcs[p], man)
-        s, pc = apply_head(cfg, p, s)
+        srcs[p] = wrap_pictures(srcs[p], man)
+        confs[p] = page_conf(cfg, p, srcs[p])
+    apply_html_map(cfg, confs, srcs)
+    for p in pages:
+        s, pc = apply_head(cfg, p, srcs[p])
         srcs[p], confs[p] = s, pc
         write_if_changed(p, s)
     write_if_changed("sitemap.xml", build_sitemap(cfg, confs, srcs))
@@ -604,6 +684,10 @@ def cmd_check():
                 target = p
             if target == "" or target.endswith("/"):
                 target += "index.html"
+            if path and h in sc.links and path.endswith(".html"):
+                errors.append("%s: link interno con .html (usare l'URL pulito): %s" % (p, h))
+            if not os.path.exists(os.path.join(ROOT, target)) and os.path.exists(os.path.join(ROOT, target + ".html")):
+                target += ".html"
             if not os.path.exists(os.path.join(ROOT, target)):
                 errors.append("%s: link/risorsa non trovata: %s" % (p, h))
             elif frag and target in ids and frag not in ids[target]:
