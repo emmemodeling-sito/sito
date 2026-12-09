@@ -224,11 +224,17 @@ nav a{padding:10px 0}nav a[href].cta{padding:10px 0}
 .lab path{fill:none;stroke:var(--g);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .lab .dim path{stroke:#8a9a88;opacity:.35;stroke-dasharray:4 3}
 .lab text{font:500 7px "Space Grotesk","Inter",sans-serif;letter-spacing:.12em;fill:#8a9a88;opacity:0;animation:labt .6s ease 4.2s forwards}
-.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .13s)}
-.js .lab .ph path{animation-delay:calc(1.7s + 16 * .13s)}
+.js .lab g:not(.dim) > path,.js .lab .ph path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.5,0,.3,1) forwards;animation-delay:calc(1.7s + var(--i) * .15s)}
+.js .lab .ph path{animation-delay:calc(1.7s + 9 * .15s)}
 .js .lab .dim path{opacity:0;animation:labt .8s ease 4s forwards}
 .lab .ph{animation:head 6s ease-in-out 4.6s infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes labt{to{opacity:.35}}
 @keyframes head{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
 @media (prefers-reduced-motion:reduce){.js .lab path{animation:none!important;stroke-dashoffset:0!important}.lab .dim path,.lab text{opacity:.35;animation:none}.lab .ph{animation:none}}
+.lab .w path{stroke:#fff;opacity:.4}
+.lab .glass{fill:rgba(57,255,20,.04);stroke:none}
+.lab .scr{opacity:0;animation:labs 1s ease 2.9s forwards}
+.js .lab .glass{opacity:0;animation:labs 1s ease 2.4s forwards}
+@keyframes labs{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lab .scr,.js .lab .glass{opacity:1;animation:none}}
