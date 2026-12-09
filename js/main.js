@@ -146,24 +146,47 @@
   if (!matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
-  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 380, HEAD = 9, dpr = 1, down = false;
+  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 450, HEAD = 10, dpr = 1, down = false;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   size(); addEventListener('resize', size);
+  // ultima posizione reale del dito e scroll in quel momento
+  var lx = 0, ly = 0, ls = 0;
   function push(x, y) {
-    pts.push({ x: x, y: y, t: performance.now() });
-    if (pts.length > 40) pts.shift();
+    var last = pts[pts.length - 1], now = performance.now();
+    // riempie i salti dei movimenti veloci, così la scia resta continua
+    if (last) {
+      var d = Math.hypot(x - last.x, y - last.y), steps = Math.min(8, Math.floor(d / 12));
+      for (var s = 1; s <= steps; s++) {
+        var f = s / (steps + 1);
+        pts.push({ x: last.x + (x - last.x) * f, y: last.y + (y - last.y) * f, t: last.t + (now - last.t) * f });
+      }
+    }
+    pts.push({ x: x, y: y, t: now });
+    if (pts.length > 70) pts.splice(0, pts.length - 70);
     if (!running) { running = true; requestAnimationFrame(draw); }
   }
-  function onTouch(e) { var t = e.touches && e.touches[0]; if (t) push(t.clientX, t.clientY); }
+  function onTouch(e) {
+    var t = e.touches && e.touches[0]; if (!t) return;
+    lx = t.clientX; ly = t.clientY; ls = scrollY;
+    push(lx, ly);
+  }
+  // Quando il browser scorre la pagina può smettere di inviare i movimenti del dito:
+  // allora stimiamo la posizione dal movimento della pagina (il dito si muove con il contenuto).
+  function follow() {
+    if (!down) return;
+    var y = ly + (ls - scrollY), last = pts[pts.length - 1];
+    if (!last || Math.abs(last.y - y) > 0.5) push(lx, y);
+  }
   function draw(now) {
+    follow();
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
     var n = pts.length;
-    if (!n) { running = false; return; }
+    if (!n) { if (down) { requestAnimationFrame(draw); return; } running = false; return; }
     var head = pts[n - 1], hk = Math.max(0, 1 - (now - head.t) / LIFE);
     // coda: nastro che si assottiglia e sfuma dalla testa alla fine
     ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 14;
@@ -191,9 +214,11 @@
     }
     requestAnimationFrame(draw);
   }
-  addEventListener('touchstart', function (e) { pts = []; down = true; onTouch(e); }, { passive: true });
-  addEventListener('touchmove', onTouch, { passive: true });
-  addEventListener('touchend', function () { down = false; }, { passive: true });
-  addEventListener('touchcancel', function () { down = false; }, { passive: true });
+  var opt = { passive: true, capture: true };
+  document.addEventListener('touchstart', function (e) { pts = []; down = true; onTouch(e); }, opt);
+  document.addEventListener('touchmove', onTouch, opt);
+  addEventListener('scroll', function () { if (down) { follow(); if (!running) { running = true; requestAnimationFrame(draw); } } }, { passive: true });
+  document.addEventListener('touchend', function (e) { if (!e.touches.length) down = false; }, opt);
+  document.addEventListener('touchcancel', function () { down = false; }, opt);
   // durante lo scorrimento "a inerzia" il dito è già alzato: la scia sfuma da sola
 })();
