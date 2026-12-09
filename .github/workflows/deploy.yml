@@ -34,6 +34,15 @@ jobs:
           fi
       - uses: actions/checkout@v4
         if: steps.check.outputs.ok == 'true'
+      - name: Diagnostica connessione FTP
+        if: steps.check.outputs.ok == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          H="${FTP_SERVER#ftp://}"; H="${H#ftps://}"; H="${H%%/*}"
+          echo "IP risolto: $(getent hosts "$H" | awk '{print $1}' | paste -sd ' ')"
+          echo "IP del runner GitHub: $(curl -s https://api.ipify.org)"
+          if timeout 15 bash -c "exec 3<>/dev/tcp/$H/21 && head -c 200 <&3"; then echo; echo "Porta 21 raggiungibile"; else echo "Porta 21 NON raggiungibile"; fi
       - name: Carica via FTP
         if: steps.check.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -43,6 +52,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ vars.FTP_DIR || '/' }}
           dangerous-clean-slate: false
+          timeout: 60000
           exclude: |
             **/.git*
             **/.git*/**
