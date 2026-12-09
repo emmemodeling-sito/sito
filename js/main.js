@@ -141,21 +141,38 @@
   requestAnimationFrame(frame);
 })();
 
-/* Indicatore di scroll verde sui telefoni */
+/* Scia verde che segue il dito mentre si scorre (telefoni) */
 (function () {
-  if (!matchMedia('(pointer: coarse)').matches) return;
-  var bar = document.createElement('div'); bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true');
-  var th = document.createElement('i'); bar.appendChild(th); document.body.appendChild(bar);
-  var hide = null, ticking = false;
-  function draw() {
-    ticking = false;
-    var doc = document.documentElement, max = doc.scrollHeight - innerHeight;
-    if (max <= 0) return;
-    var track = bar.clientHeight, size = Math.max(40, track * innerHeight / doc.scrollHeight);
-    th.style.height = size + 'px';
-    th.style.transform = 'translateY(' + ((track - size) * Math.min(1, scrollY / max)) + 'px)';
-    bar.classList.add('on');
-    clearTimeout(hide); hide = setTimeout(function () { bar.classList.remove('on'); }, 1200);
+  if (!matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.createElement('canvas'); c.id = 'trail'; c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext('2d'), pts = [], running = false, LIFE = 450, dpr = 1;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  size(); addEventListener('resize', size);
+  function add(e) {
+    var t = e.touches && e.touches[0]; if (!t) return;
+    pts.push({ x: t.clientX, y: t.clientY, t: performance.now() });
+    if (pts.length > 60) pts.shift();
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }
+  function draw(now) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    if (pts.length < 2) { running = pts.length > 0; if (running) requestAnimationFrame(draw); return; }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(57,255,20,0.9)'; ctx.shadowBlur = 16;
+    for (var i = 1; i < pts.length; i++) {
+      var k = 1 - (now - pts[i].t) / LIFE;
+      ctx.strokeStyle = 'rgba(57,255,20,' + (k * 0.9).toFixed(3) + ')';
+      ctx.lineWidth = 2 + k * 8;
+      ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('touchstart', function (e) { pts = []; add(e); }, { passive: true });
+  addEventListener('touchmove', add, { passive: true });
 })();
