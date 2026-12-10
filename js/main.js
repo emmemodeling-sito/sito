@@ -215,5 +215,5 @@ var t0=performance.now();(function f(n){if(window.labOn===false){requestAnimatio
 /* disegno: pausa fuori schermo; da telefono solo i due monitor */
 (function(){var s=document.querySelector('svg.lab');if(!s)return;window.labOn=true;
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){window.labOn=e[0].isIntersecting;s.classList.toggle('off',!window.labOn);}).observe(s);
-var mq=matchMedia('(max-width:600px)');function vb(){s.setAttribute('viewBox',mq.matches?'14 0 384 184':'0 -26 760 216');}
+var mq=matchMedia('(max-width:600px)');function vb(){s.setAttribute('viewBox','0 -26 760 216');}
 vb();mq.addEventListener&&mq.addEventListener('change',vb);})();

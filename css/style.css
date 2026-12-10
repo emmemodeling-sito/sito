@@ -338,9 +338,9 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 /* correzioni: pulsanti subito, mattoni tenui, pausa fuori schermo, telefono solo monitor */
 .hero .lead{animation:fadeup .6s ease .2s forwards!important}
 .hero .btn{animation:fadeup .6s ease .35s forwards!important}
-.lab{margin:34px auto 0}
+.lab{margin:0 auto 26px}
 .lab path.wall{animation:wallin2 1.2s ease 1.2s forwards}
-@keyframes wallin2{to{opacity:.2}}
-@media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.2}}
+@keyframes wallin2{to{opacity:.42}}
+@media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.42}}
 .lab.off *{animation-play-state:paused!important}
-@media (max-width:600px){.lab{overflow:hidden;width:100%;margin-left:0;margin-right:0}}
+
