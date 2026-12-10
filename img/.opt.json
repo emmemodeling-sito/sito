@@ -55,6 +55,27 @@
   ],
   "sha1": "936421d6a2a97606c6f2cb7fdef25836c49b0abe"
  },
+ "img/brovi-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "9b7672713606ef7b1ed468dec91690fb7d7d56fa"
+ },
+ "img/brovi-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "f55ff918a7a25b3b8f1d55a7e56e7778194c12cd"
+ },
+ "img/brovi-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "847a02607249c35fffedfed95eca773950266c37"
+ },
  "img/case-rpi-1.jpg": {
   "formats": [
    "avif",
