@@ -125,6 +125,13 @@
   ],
   "sha1": "6cc017989a4411ed35fb1550425a81f174562e51"
  },
+ "img/logo-flat.png": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "b235f6a82351ae8c9d5325c646a9ef4148e8023e"
+ },
  "img/logo.png": {
   "formats": [
    "avif",
