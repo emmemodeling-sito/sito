@@ -125,6 +125,34 @@
   ],
   "sha1": "6cc017989a4411ed35fb1550425a81f174562e51"
  },
+ "img/espositore-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "382c404ae1da378284c320a42f1c3e507c1c3207"
+ },
+ "img/espositore-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "bddf2cd69054984bf36fdf4870d30a95a4d6c2bc"
+ },
+ "img/espositore-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "0e703931adda50376cd72257dc6b3737bde9e54d"
+ },
+ "img/espositore-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "73726fc0c9eff79f3549578488a3430412e7aca7"
+ },
  "img/logo-flat.png": {
   "formats": [
    "avif",
