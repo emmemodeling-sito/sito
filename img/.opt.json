@@ -188,6 +188,34 @@
   ],
   "sha1": "a4f9104e4c3f222f97ec34e19d3562bd79381aeb"
  },
+ "img/medagliera-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "70d7d1d42d9769c30d453260fec47857573d3c0d"
+ },
+ "img/medagliera-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "aa87aa3cf0941564b20465484f8ca2486fa44281"
+ },
+ "img/medagliera-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "f0e4063678b0d1f27ddb566c8c64342ce3685a2c"
+ },
+ "img/medagliera-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "c46e651dff49bd1cadb6cc951654305142292f2e"
+ },
  "img/midland-1.jpg": {
   "formats": [
    "avif",
