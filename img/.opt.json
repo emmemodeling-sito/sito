@@ -125,6 +125,34 @@
   ],
   "sha1": "4022365a59aff7b26e892a9e8c4698e1b30e7f07"
  },
+ "img/dente-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "3a939a6e5d633cf5d20f4df0454c501e493dd225"
+ },
+ "img/dente-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "6c5160600d2479c468a9ce64021a3e8c304ab738"
+ },
+ "img/dente-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "df096d9e8a2924d0b22ba1d7cf621cb3434b88ee"
+ },
+ "img/dente-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "8863349800cf997844e88e10a071e8b35efa582e"
+ },
  "img/elfbar-1.jpg": {
   "formats": [
    "avif",
