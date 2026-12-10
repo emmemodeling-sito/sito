@@ -153,6 +153,34 @@
   ],
   "sha1": "d4eab99a92d2ae21da31cbf55ccf6f1b97a2f472"
  },
+ "img/moka-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "47ebf427272695599576b6fc58a7455524e2aa6b"
+ },
+ "img/moka-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "f3eb9559e7bd1069b7322786ec75347a44493b23"
+ },
+ "img/moka-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "f43bd125aee138660f1354d96b65a160533d3808"
+ },
+ "img/moka-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "794995921bb7bfee2f089f2831afee8c8a8199ec"
+ },
  "img/onepiece-1.jpg": {
   "formats": [
    "avif",
