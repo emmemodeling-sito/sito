@@ -3,14 +3,22 @@
   <url>
     <loc>https://www.emmemodeling.com/</loc>
     <lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/panda-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/midland-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/tazzina-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.emmemodeling.com/progetti</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://www.emmemodeling.com/img/panda-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/panda-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/panda-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/panda-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-3.jpg</image:loc></image:image>
@@ -18,12 +26,12 @@
     <image:image><image:loc>https://www.emmemodeling.com/img/tazzina-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/tazzina-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/tazzina-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/midland-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/midland-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/coniglio-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/coniglio-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/coniglio-3.jpg</image:loc></image:image>
@@ -32,10 +40,6 @@
     <image:image><image:loc>https://www.emmemodeling.com/img/audi-tt-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/audi-tt-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/audi-tt-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/panda-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/panda-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/panda-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/panda-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/case-rpi-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/case-rpi-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/case-rpi-3.jpg</image:loc></image:image>
@@ -57,10 +61,6 @@
     <image:image><image:loc>https://www.emmemodeling.com/img/medagliera-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/medagliera-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/medagliera-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.emmemodeling.com/img/tavolo-4.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/dente-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/dente-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/dente-3.jpg</image:loc></image:image>
