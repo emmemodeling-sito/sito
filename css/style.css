@@ -344,3 +344,9 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 @media (prefers-reduced-motion:reduce){.lab path.wall{opacity:.42}}
 .lab.off *{animation-play-state:paused!important}
 
+/* banner cookie */
+.ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:560px;margin:0 auto;background:#0b0c0d;border:1px solid var(--l);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;color:var(--txt);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.ckb p{margin:0;flex:1 1 260px}
+.ckb div{display:flex;gap:8px}
+.ckb button{font:600 .78rem "Space Grotesk","Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:8px;cursor:pointer;border:1px solid var(--l);background:transparent;color:#fff}
+.ckb button[data-v="y"]{background:var(--g);border-color:var(--g);color:#000}

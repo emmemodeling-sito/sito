@@ -217,3 +217,12 @@ var t0=performance.now();(function f(n){if(window.labOn===false){requestAnimatio
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){window.labOn=e[0].isIntersecting;s.classList.toggle('off',!window.labOn);}).observe(s);
 var mq=matchMedia('(max-width:600px)');function vb(){s.setAttribute('viewBox','0 -26 760 216');}
 vb();mq.addEventListener&&mq.addEventListener('change',vb);})();
+
+/* banner cookie: consenso per Google Tag Manager (Consent Mode v2) */
+(function(){var k;try{k=localStorage.getItem('ck');}catch(e){}if(k)return;
+var b=document.createElement('div');b.className='ckb';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookie');
+b.innerHTML='<p>Usiamo cookie di analisi per capire come viene usato il sito. Puoi accettarli o rifiutarli.</p><div><button type="button" data-v="n">Rifiuta</button><button type="button" data-v="y">Accetta</button></div>';
+b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
+try{localStorage.setItem('ck',v);}catch(x){}
+if(v==='y'&&window.gtag)gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+b.remove();});document.body.appendChild(b);})();
