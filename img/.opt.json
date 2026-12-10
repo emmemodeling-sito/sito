@@ -335,6 +335,34 @@
   ],
   "sha1": "07e995645c01d029678ae7a39bca3c080c39aebb"
  },
+ "img/tavolo-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "62470d7a26295d1de7c44f28d7a8bd6311ce33e0"
+ },
+ "img/tavolo-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "4d3bc1b6c1a9eba59f383a1f5afef0637712407e"
+ },
+ "img/tavolo-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "038c995eec34d9c9303f035938bb048cc2bdee5e"
+ },
+ "img/tavolo-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "88b1f90c41405704dc5362591aa2a513e791798f"
+ },
  "img/tazzina-1.jpg": {
   "formats": [
    "avif",
