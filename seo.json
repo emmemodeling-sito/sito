@@ -114,6 +114,15 @@
       "path": "/recensioni",
       "label": "Recensioni"
     },
+    "collabora.html": {
+      "path": "/collabora",
+      "label": "Collabora con noi",
+      "title": "Collabora con noi · Emme Modeling, modellazione 3D",
+      "description": "Sei un modellatore 3D, un designer, un service di stampa 3D o hai un punto vendita? Candidati per collaborare con Emme Modeling con portfolio e sito.",
+      "og_title": "Collabora con noi · Emme Modeling",
+      "schema_type": "WebPage",
+      "breadcrumb": "Collabora con noi"
+    },
     "sitemap.html": {
       "path": "/sitemap",
       "label": "Mappa del sito",
