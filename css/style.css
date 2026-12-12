@@ -382,3 +382,4 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .cf .btn{justify-self:start;font-family:"Space Grotesk","Inter",sans-serif;cursor:pointer}
 .ok{border:1px solid var(--g);border-radius:12px;padding:16px 18px;color:#fff;background:rgba(57,255,20,.08)}
 .ok[hidden]{display:none}
+.nopiva{display:inline-block;border:1px solid var(--g);border-radius:99px;padding:8px 16px;margin:0 0 24px;color:#fff;font-size:.85rem;background:rgba(57,255,20,.08)}
