@@ -329,7 +329,9 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .lab .prt .arm path{opacity:.95}
 .lab .cad text{font-size:5.5px;letter-spacing:.08em}
 .print{width:min(60%,240px)!important}
-.lab .fil{stroke-dasharray:none!important;animation:labs 1s ease 3s forwards!important}
+/* il filo compare insieme alla stampante, non prima */
+.lab .fil{opacity:0;stroke-dasharray:none!important;animation:labs 1s ease 3s forwards!important}
+@media (prefers-reduced-motion:reduce){.lab .fil{opacity:1;animation:none!important}}
 /* logo: solo dissolvenza morbida, niente stampa a strati */
 .js .print img,.js .print.done img{clip-path:none!important;opacity:0;animation:logoin .9s ease .15s forwards!important}
 .print .nozzle,.js .print .nozzle{display:none!important}
