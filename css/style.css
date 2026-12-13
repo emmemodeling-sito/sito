@@ -383,3 +383,7 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .ok{border:1px solid var(--g);border-radius:12px;padding:16px 18px;color:#fff;background:rgba(57,255,20,.08)}
 .ok[hidden]{display:none}
 .nopiva{display:inline-block;border:1px solid var(--g);border-radius:99px;padding:8px 16px;margin:0 0 24px;color:#fff;font-size:.85rem;background:rgba(57,255,20,.08)}
+.collab{margin-top:36px;font-size:.8rem;color:var(--m)}
+.collab a{color:var(--txt);text-decoration:none;border-bottom:1px solid var(--g);margin-left:4px}
+.collab a::after{content:" →";color:var(--g)}
+.collab a:hover{color:var(--g)}
