@@ -67,16 +67,24 @@
 
 <p class="ok" id="cf-ok" hidden>Grazie! Abbiamo ricevuto la tua candidatura e ti risponderemo il prima possibile.</p>
 
-<p class="intro">Bastano un minuto e un link ai tuoi lavori. Se ci interessa ti ricontattiamo noi.</p>
-<fieldset>
+<p class="intro">Niente curriculum: tocca le caselle che ti descrivono. Ci vuole meno di un minuto.</p>
+<div class="prog" aria-hidden="true"><span id="cf-bar"></span></div>
+<p class="prog-t" id="cf-pt">0 di 5</p>
+<fieldset class="q"><legend>1 · Cosa sai fare?</legend><p class="fh">Scegli tutte quelle che vuoi</p>
+<div class="chips big" data-g><label><input type="checkbox" name="Competenze" value="Modellazione 3D"><span>Modellazione 3D</span></label><label><input type="checkbox" name="Competenze" value="Product design"><span>Product design</span></label><label><input type="checkbox" name="Competenze" value="Scultura digitale"><span>Scultura digitale</span></label><label><input type="checkbox" name="Competenze" value="Scansione 3D"><span>Scansione 3D</span></label><label><input type="checkbox" name="Competenze" value="Stampa FDM"><span>Stampa FDM</span></label><label><input type="checkbox" name="Competenze" value="Stampa a resina"><span>Stampa a resina</span></label><label><input type="checkbox" name="Competenze" value="Pittura e finitura"><span>Pittura e finitura</span></label><label><input type="checkbox" name="Competenze" value="Render e foto"><span>Render e foto</span></label><label><input type="checkbox" name="Competenze" value="Video e social"><span>Video e social</span></label><label><input type="checkbox" name="Competenze" value="Insegnare"><span>Insegnare</span></label></div></fieldset>
+<fieldset class="q"><legend>2 · Da quanto lo fai?</legend>
+<div class="chips big" data-g><label><input type="radio" name="Esperienza" value="Ho appena iniziato" required><span>Ho appena iniziato</span></label><label><input type="radio" name="Esperienza" value="1–3 anni"><span>1–3 anni</span></label><label><input type="radio" name="Esperienza" value="Più di 3 anni"><span>Più di 3 anni</span></label><label><input type="radio" name="Esperienza" value="È il mio lavoro"><span>È il mio lavoro</span></label></div></fieldset>
+<fieldset class="q"><legend>3 · Che collaborazione ti piace?</legend>
+<div class="chips big" data-g><label><input type="checkbox" name="Collaborazione" value="Progetti a quattro mani"><span>Progetti a quattro mani</span></label><label><input type="checkbox" name="Collaborazione" value="Scambio di competenze"><span>Scambio di competenze</span></label><label><input type="checkbox" name="Collaborazione" value="Scambio di visibilità"><span>Scambio di visibilità</span></label><label><input type="checkbox" name="Collaborazione" value="Maker e tester di stampa"><span>Maker e tester di stampa</span></label></div></fieldset>
+<fieldset class="q"><legend>4 · Dove si vedono i tuoi lavori?</legend>
+<div class="chips big" data-g><label><input type="checkbox" name="Lavori visibili su" value="MakerWorld, Cults, Printables"><span>MakerWorld, Cults, Printables</span></label><label><input type="checkbox" name="Lavori visibili su" value="Instagram o TikTok"><span>Instagram o TikTok</span></label><label><input type="checkbox" name="Lavori visibili su" value="Un mio sito"><span>Un mio sito</span></label><label><input type="checkbox" name="Lavori visibili su" value="Negozi o fiere"><span>Negozi o fiere</span></label><label><input type="checkbox" name="Lavori visibili su" value="Ancora da nessuna parte"><span>Ancora da nessuna parte</span></label></div></fieldset>
+<fieldset class="q"><legend>5 · Come ti troviamo?</legend>
 <div class="fg">
 <label>Nome *<input name="Nome" required autocomplete="name"></label>
 <label>Email *<input type="email" name="email" required autocomplete="email"></label>
-<label>Che collaborazione ti interessa? *
-<select name="Collaborazione" required><option value="">Scegli…</option><option>Progetti a quattro mani</option><option>Scambio di competenze</option><option>Scambio di visibilità</option><option>Maker e tester di stampa</option><option>Altro</option></select></label>
-<label class="full">Link ai tuoi lavori *<input type="url" name="Link lavori" required placeholder="Portfolio, sito, MakerWorld, Instagram…"></label>
-<label class="full">Due righe su di te (facoltativo)<textarea name="Messaggio" rows="3"></textarea></label>
+<label class="full">Un link ai tuoi lavori (facoltativo)<input type="url" name="Link lavori" placeholder="Incolla qui il link al profilo o al portfolio"></label>
 </div></fieldset>
+<p class="err" id="cf-err" hidden>Tocca almeno una casella nelle domande 1 e 3.</p>
 <label class="pv"><input type="checkbox" name="Consenso privacy" value="Sì" required> Acconsento al trattamento dei miei dati per essere ricontattato. *</label>
 <button class="btn" type="submit">Invia</button>
 </form>
@@ -91,7 +99,12 @@
 
 <script>
 (function(){var f=document.getElementById('cf');if(!f)return;
-if(/[?&]inviato=1/.test(location.search)){document.getElementById('cf-ok').hidden=false}})();
+if(/[?&]inviato=1/.test(location.search)){document.getElementById('cf-ok').hidden=false}
+var qs=f.querySelectorAll('fieldset.q'),bar=document.getElementById('cf-bar'),pt=document.getElementById('cf-pt'),err=document.getElementById('cf-err');
+function done(q){var c=q.querySelector('input:checked');if(c)return true;var t=q.querySelectorAll('input[name="Nome"],input[name="email"]');return t.length===2&&t[0].value.trim()&&t[1].validity.valid&&t[1].value}
+function upd(){var n=0;for(var i=0;i<qs.length;i++){var d=done(qs[i]);qs[i].classList.toggle('done',!!d);if(d)n++}bar.style.width=(n/qs.length*100)+'%';pt.textContent=n===qs.length?'Fatto! Ora premi Invia':n+' di '+qs.length}
+f.addEventListener('change',upd);f.addEventListener('input',upd);upd();
+f.addEventListener('submit',function(e){if(!qs[0].querySelector('input:checked')||!qs[2].querySelector('input:checked')){e.preventDefault();err.hidden=false;err.scrollIntoView({block:'center'})}else err.hidden=true})})();
 </script>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Immagine ingrandita"></div>
 <script src="js/main.js?v=202612101755" defer></script>
