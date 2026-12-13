@@ -58,12 +58,7 @@
 <article class="role"><h3>Maker e tester di stampa</h3><p>Hai stampanti e materiali? Stampi in anteprima i nostri modelli, ci dai un riscontro e mostri il risultato sui tuoi canali.</p></article>
 </div></div></section>
 
-<section id="cosa-valutiamo"><div class="w"><h2>Cosa valutiamo</h2>
-<p class="intro">Per capire la tua preparazione ti chiediamo prove concrete, non solo parole. Più informazioni verificabili ci dai, più velocemente ti rispondiamo.</p>
-<ol class="howto"><li><span><strong>Dove si vedono i tuoi lavori</strong>: negozi, fiere, mostre o mercatini dove sono esposti</span></li><li><span><strong>Portfolio</strong>: lavori già realizzati, con link o foto</span></li><li><span><strong>Sito web e profili</strong>: sito, e-commerce, MakerWorld, Cults, Printables, social</span></li><li><span><strong>Esperienza e attrezzatura</strong>: anni di lavoro, software, stampanti e materiali</span></li></ol>
-</div></section>
-
-<section id="candidatura"><div class="w"><h2>Candidati</h2>
+<section id="candidatura"><div class="w"><h2>Proponiti</h2>
 <form class="cf" id="cf" action="https://formsubmit.co/emmemodeling@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Nuova candidatura: Collabora con noi">
 <input type="hidden" name="_template" value="table">
@@ -72,51 +67,18 @@
 
 <p class="ok" id="cf-ok" hidden>Grazie! Abbiamo ricevuto la tua candidatura e ti risponderemo il prima possibile.</p>
 
-<fieldset><legend>1 · Chi sei</legend>
+<p class="intro">Bastano un minuto e un link ai tuoi lavori. Se ci interessa ti ricontattiamo noi.</p>
+<fieldset>
 <div class="fg">
-<label>Nome e cognome *<input name="Nome" required autocomplete="name"></label>
+<label>Nome *<input name="Nome" required autocomplete="name"></label>
 <label>Email *<input type="email" name="email" required autocomplete="email"></label>
-<label>Telefono / WhatsApp<input type="tel" name="Telefono" autocomplete="tel"></label>
-<label>Città e provincia *<input name="Città" required autocomplete="address-level2"></label>
-<label class="full">Come vuoi collaborare? *
-<select name="Ruolo" id="ruolo" required><option value="">Scegli…</option><option>Progetti a quattro mani</option><option>Scambio di competenze</option><option>Scambio di visibilità</option><option>Maker e tester di stampa</option><option>Altro</option></select></label>
+<label>Che collaborazione ti interessa? *
+<select name="Collaborazione" required><option value="">Scegli…</option><option>Progetti a quattro mani</option><option>Scambio di competenze</option><option>Scambio di visibilità</option><option>Maker e tester di stampa</option><option>Altro</option></select></label>
+<label class="full">Link ai tuoi lavori *<input type="url" name="Link lavori" required placeholder="Portfolio, sito, MakerWorld, Instagram…"></label>
+<label class="full">Due righe su di te (facoltativo)<textarea name="Messaggio" rows="3"></textarea></label>
 </div></fieldset>
-
-<fieldset><legend>2 · Dove si vedono i tuoi lavori</legend>
-<p class="fh">I tuoi lavori sono esposti o presentati in un luogo reale?</p>
-<div class="chips"><label><input type="checkbox" name="Lavori visibili in" value="Negozio o laboratorio"> Negozio o laboratorio</label><label><input type="checkbox" name="Lavori visibili in" value="Fiere ed eventi"> Fiere ed eventi</label><label><input type="checkbox" name="Lavori visibili in" value="Mostre o mercatini"> Mostre o mercatini</label><label><input type="checkbox" name="Lavori visibili in" value="Solo online"> Solo online</label><label><input type="checkbox" name="Lavori visibili in" value="Ancora da nessuna parte"> Ancora da nessuna parte</label></div>
-<div class="fg">
-<label class="full">Dove? Nome del luogo e città<input name="Luogo"></label>
-<label class="full">Link Google Maps, foto o pagina dell’evento<input type="url" name="Link luogo" placeholder="https://"></label>
-</div></fieldset>
-
-<fieldset><legend>3 · Portfolio e presenza online</legend>
-<div class="fg">
-<label class="full">Link al portfolio *<input type="url" name="Portfolio" required placeholder="Behance, Google Drive, ArtStation, PDF online…"></label>
-<label>Sito web o e-commerce<input type="url" name="Sito web" placeholder="https://"></label>
-<label>MakerWorld / Cults / Printables<input type="url" name="Profilo modelli 3D" placeholder="https://"></label>
-<label>Instagram / Facebook / TikTok<input name="Social" placeholder="@nomeprofilo o link"></label>
-<label>Recensioni online (Google, Facebook…)<input type="url" name="Recensioni" placeholder="https://"></label>
-</div></fieldset>
-
-<fieldset><legend>4 · Esperienza</legend>
-<div class="fg">
-<label>Anni di esperienza *
-<select name="Anni di esperienza" required><option value="">Scegli…</option><option>Meno di 1 anno</option><option>1–3 anni</option><option>3–5 anni</option><option>Più di 5 anni</option></select></label>
-<label>Disponibilità
-<select name="Disponibilità"><option>Occasionale, a progetto</option><option>Part-time</option><option>Continuativa</option></select></label>
-</div>
-<p class="fh">Software che usi</p>
-<div class="chips"><label><input type="checkbox" name="Software" value="Fusion 360"> Fusion 360</label><label><input type="checkbox" name="Software" value="SolidWorks"> SolidWorks</label><label><input type="checkbox" name="Software" value="Onshape"> Onshape</label><label><input type="checkbox" name="Software" value="FreeCAD"> FreeCAD</label><label><input type="checkbox" name="Software" value="Rhino"> Rhino</label><label><input type="checkbox" name="Software" value="Blender"> Blender</label><label><input type="checkbox" name="Software" value="ZBrush"> ZBrush</label><label><input type="checkbox" name="Software" value="Altro"> Altro</label></div>
-<div class="fg">
-<label class="full">Stampanti 3D e materiali che usi<input name="Stampanti e materiali" placeholder="es. Bambu Lab X1C, Prusa MK4 · PLA, PETG, resina"></label>
-<label class="full">Raccontaci 2 o 3 lavori di cui vai fiero *<textarea name="Lavori migliori" rows="5" required placeholder="Cosa era richiesto, cosa hai fatto tu, per chi (azienda, negozio, privato) e il link o le foto del risultato."></textarea></label>
-<label class="full">Perché vuoi collaborare con Emme Modeling?<textarea name="Motivazione" rows="3"></textarea></label>
-</div></fieldset>
-
-<label class="pv"><input type="checkbox" name="Consenso privacy" value="Sì" required> Acconsento al trattamento dei miei dati per valutare la candidatura e ricontattarmi. *</label>
-<button class="btn" type="submit">Invia candidatura</button>
-<p class="fh">I campi con * sono obbligatori. Puoi anche scriverci a <a href="mailto:emmemodeling@gmail.com">emmemodeling@gmail.com</a>.</p>
+<label class="pv"><input type="checkbox" name="Consenso privacy" value="Sì" required> Acconsento al trattamento dei miei dati per essere ricontattato. *</label>
+<button class="btn" type="submit">Invia</button>
 </form>
 </div></section>
 </main>
