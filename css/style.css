@@ -405,3 +405,5 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .err{color:#ff6b6b;font-size:.85rem}
 .err[hidden]{display:none}
 @media (max-width:480px){.chips.big{gap:8px}.chips.big label{padding:9px 13px;font-size:.85rem}.cf fieldset{padding:16px 14px 18px}}
+.cf label.link{margin-top:16px;font-weight:600;color:#fff}
+.cf label.link input{border-color:rgba(57,255,20,.5)}
