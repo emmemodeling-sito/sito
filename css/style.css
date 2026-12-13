@@ -387,3 +387,23 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .collab a{color:var(--txt);text-decoration:none;border-bottom:1px solid var(--g);margin-left:4px}
 .collab a::after{content:" →";color:var(--g)}
 .collab a:hover{color:var(--g)}
+/* Collabora: caselle a gioco */
+.chips.big{gap:10px}
+.chips.big label{position:relative;padding:12px 18px;font-size:.92rem;border-radius:12px;background:#000;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s;user-select:none}
+.chips.big label:hover{border-color:rgba(57,255,20,.6)}
+.chips.big label:active{transform:scale(.96)}
+.chips.big input{position:absolute;opacity:0;width:1px;height:1px}
+.chips.big label:has(input:focus-visible){outline:2px solid var(--g);outline-offset:2px}
+.chips.big label:has(input:checked){border-color:var(--g);background:rgba(57,255,20,.14);color:#fff;box-shadow:0 0 14px rgba(57,255,20,.35)}
+.chips.big label:has(input:checked) span::before{content:"✓ ";color:var(--g);font-weight:700}
+.cf fieldset.q{transition:border-color .3s}
+.cf fieldset.q.done{border-color:rgba(57,255,20,.45)}
+.cf fieldset.q.done legend::after{content:" ✓"}
+.prog{height:6px;border-radius:99px;background:var(--l);overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 10px var(--g);transition:width .4s ease}
+.prog-t{font:600 .75rem "Space Grotesk","Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-top:-12px}
+.err{color:#ff6b6b;font-size:.85rem}
+.err[hidden]{display:none}
+@media (max-width:480px){.chips.big{gap:8px}.chips.big label{padding:9px 13px;font-size:.85rem}.cf fieldset{padding:16px 14px 18px}}
+.cf label.link{margin-top:16px;font-weight:600;color:#fff}
+.cf label.link input{border-color:rgba(57,255,20,.5)}
