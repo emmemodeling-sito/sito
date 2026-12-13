@@ -352,3 +352,34 @@ nav.crumbs a,nav.fnav a{padding:4px 0;font-size:.72rem}
 .ckb div{display:flex;gap:8px}
 .ckb button{font:600 .78rem "Space Grotesk","Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:8px;cursor:pointer;border:1px solid var(--l);background:transparent;color:#fff}
 .ckb button[data-v="y"]{background:var(--g);border-color:var(--g);color:#000}
+
+/* Collabora con noi */
+.roles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.role{border:1px solid var(--l);border-radius:12px;padding:20px;background:#07080a;transition:border-color .3s}
+.role:hover{border-color:rgba(57,255,20,.5)}
+.role h3{margin:0 0 8px;font-size:1.05rem;color:#fff}
+.role p{font-size:.88rem;line-height:1.55}
+.howto strong{color:#fff;font-weight:600}
+.cf{display:grid;gap:22px;max-width:760px}
+.cf fieldset{border:1px solid var(--l);border-radius:12px;padding:20px 20px 22px;margin:0;background:#07080a;min-width:0}
+.cf legend{font:600 .78rem "Space Grotesk","Inter",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--g);padding:0 8px}
+.fg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:6px 0}
+.fg[hidden]{display:none}
+.fg .full{grid-column:1/-1}
+.cf label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--txt)}
+.cf input:not([type=checkbox]):not([type=radio]),.cf select,.cf textarea{font:inherit;font-size:.95rem;color:#fff;background:#000;border:1px solid var(--l);border-radius:8px;padding:11px 12px;width:100%;transition:border-color .2s,box-shadow .2s}
+.cf textarea{resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(57,255,20,.15)}
+.cf ::placeholder{color:#5d6468}
+.fh{font-size:.82rem;margin:14px 0 8px}
+.fh a{color:var(--txt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--l);border-radius:99px;padding:7px 14px;font-size:.82rem;cursor:pointer;transition:border-color .2s}
+.chips label:has(input:checked){border-color:var(--g);color:#fff;background:rgba(57,255,20,.08)}
+.cf input[type=checkbox],.cf input[type=radio]{accent-color:var(--g);margin:0}
+.cf label.pv{flex-direction:row;align-items:flex-start;gap:10px}
+.cf label.pv input{margin-top:4px}
+.cf .btn{justify-self:start;font-family:"Space Grotesk","Inter",sans-serif;cursor:pointer}
+.ok{border:1px solid var(--g);border-radius:12px;padding:16px 18px;color:#fff;background:rgba(57,255,20,.08)}
+.ok[hidden]{display:none}
+.nopiva{display:inline-block;border:1px solid var(--g);border-radius:99px;padding:8px 16px;margin:0 0 24px;color:#fff;font-size:.85rem;background:rgba(57,255,20,.08)}
