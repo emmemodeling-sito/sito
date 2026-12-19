@@ -114,6 +114,15 @@
       "path": "/recensioni",
       "label": "Recensioni"
     },
+    "modelli.html": {
+      "path": "/modelli",
+      "label": "Modelli 3D",
+      "title": "Modelli 3D da scaricare per la stampa 3D · Emme Modeling",
+      "description": "Scarica i modelli 3D di Emme Modeling su MakerWorld e Cults3D: portabottiglie, mensole e fioriere modulari, lampade e gadget pronti per la stampa 3D.",
+      "og_title": "Modelli 3D da scaricare · Emme Modeling",
+      "schema_type": "CollectionPage",
+      "breadcrumb": "Modelli 3D"
+    },
     "collabora.html": {
       "path": "/collabora",
       "label": "Collabora con noi",
