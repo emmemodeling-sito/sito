@@ -68,7 +68,7 @@
     ],
     "_local_info": "Compilare SOLO con dati reali. Se 'address.locality' è compilato, viene generato anche il dato strutturato LocalBusiness. google_business_url = link del profilo Google Business (es. https://maps.app.goo.gl/...). area_served = elenco di aree realmente servite (es. [\"Italia\"]).",
     "google_business_url": "",
-    "area_served": [],
+    "area_served": ["Italia"],
     "address": {
       "street": "",
       "postal_code": "",
