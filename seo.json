@@ -149,6 +149,25 @@
       "sitemap": false,
       "canonical": false,
       "path": "/404"
+    },
+    "area-clienti.html": {
+      "path": "/area-clienti",
+      "label": "Area clienti",
+      "title": "Area clienti · Emme Modeling, modellazione 3D",
+      "description": "Area clienti di Emme Modeling: entra con nome e password per vedere lo stato dei tuoi ordini e scaricare i tuoi modelli 3D appena sono pronti.",
+      "og_title": "Area clienti · Emme Modeling",
+      "schema_type": "WebPage",
+      "breadcrumb": "Area clienti"
+    },
+    "gestione.html": {
+      "path": "/gestione",
+      "label": "Gestione ordini",
+      "title": "Gestione ordini · Emme Modeling",
+      "description": "Pagina riservata per la gestione degli ordini dei clienti di Emme Modeling.",
+      "schema_type": "WebPage",
+      "breadcrumb": "Gestione ordini",
+      "robots": "noindex, nofollow",
+      "sitemap": false
     }
   },
   "exclude": [
