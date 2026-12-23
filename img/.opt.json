@@ -286,6 +286,34 @@
   ],
   "sha1": "794995921bb7bfee2f089f2831afee8c8a8199ec"
  },
+ "img/mpower-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "409e27ec7a910148e098ba20e984e0455633facb"
+ },
+ "img/mpower-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "058a0afd8ba2d8be9aa33e1d70c626e672ea0059"
+ },
+ "img/mpower-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "9a36bca83c2e24e75e8a85454996176938a7c89c"
+ },
+ "img/mpower-4.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "06f73df9c46aa6a681a516e76de2429eb4e46e7b"
+ },
  "img/onepiece-1.jpg": {
   "formats": [
    "avif",
