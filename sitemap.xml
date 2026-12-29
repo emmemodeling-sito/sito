@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.emmemodeling.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://www.emmemodeling.com/img/panda-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/bocchetta-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/rotor-sip-1.jpg</image:loc></image:image>
@@ -10,15 +10,18 @@
   </url>
   <url>
     <loc>https://www.emmemodeling.com/collabora</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.emmemodeling.com/modelli</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.emmemodeling.com/progetti</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://www.emmemodeling.com/img/arrma-grom-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/arrma-grom-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.emmemodeling.com/img/arrma-grom-3.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/panda-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/panda-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.emmemodeling.com/img/panda-3.jpg</image:loc></image:image>
@@ -84,15 +87,15 @@
   </url>
   <url>
     <loc>https://www.emmemodeling.com/raccontaci</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://www.emmemodeling.com/img/logo-flat.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.emmemodeling.com/recensioni</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.emmemodeling.com/sitemap</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
