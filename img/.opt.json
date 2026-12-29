@@ -1,4 +1,25 @@
 {
+ "img/arrma-grom-1.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "77b88a672c6f17fcd5b44f72e5d576cbd5ded786"
+ },
+ "img/arrma-grom-2.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "6697356a9d56a6509e33abc0ca6039d79af8f300"
+ },
+ "img/arrma-grom-3.jpg": {
+  "formats": [
+   "avif",
+   "webp"
+  ],
+  "sha1": "5751779753ba2d6476046f30f5af5d22ee148280"
+ },
  "img/audi-tt-1.jpg": {
   "formats": [
    "avif",
