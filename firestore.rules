@@ -34,7 +34,8 @@ service cloud.firestore {
     match /richieste/{id} {
       function testo(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
       allow read, delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['nome', 'testo', 'contatto', 'nfoto', 'mini', 'stato', 'data', 'accesso'])
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'testo', 'contatto', 'nfoto', 'mini', 'stato', 'data', 'accesso', 'link'])
+        && (!('link' in request.resource.data) || (testo(request.resource.data.link, 8, 600) && request.resource.data.link.matches('https?://[^ ]+')))
         && conPassword(request.resource.data.accesso)
         && request.resource.data.keys().hasAll(['nome', 'testo', 'contatto', 'nfoto', 'stato', 'data', 'accesso'])
         && testo(request.resource.data.nome, 1, 60)

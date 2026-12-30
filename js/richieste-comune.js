@@ -9,6 +9,12 @@ export function recapito(t) {
 }
 export function dove(r) { return recapito(r.contatto || '') || recapito(r.testo); }
 
+/* Link del modello: solo indirizzi web completi, altrimenti '' */
+export function indirizzo(t) {
+  t = String(t || '').trim(); if (!t || /\s/.test(t)) return '';
+  try { var u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t); return /^https?:$/.test(u.protocol) && /\.[a-z]{2,}$/i.test(u.hostname) && !u.username && u.href.length <= 600 ? u.href : ''; } catch (e) { return ''; }
+}
+
 export const CDN = 'https://www.gstatic.com/firebasejs/13.5.0/';
 
 /* Emme Friends: dalla password si ricava il codice del documento in Firestore (accessi/{codice}).
