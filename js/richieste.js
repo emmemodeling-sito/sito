@@ -60,7 +60,8 @@ function dettaglio(r) {
     (lk ? '<div><p>Link del modello da modificare</p><a class="lk" href="' + esc(lk) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(lk) + '</a></div>' : '') +
     (r.nfoto ? '<div class="ft" id="ft"><p>Carico le immagini…</p></div>' : '') +
     '<div class="rp-ac">' + (!c ? '<p>Il cliente non ha lasciato un recapito.</p>' : c.t === 'tel' ? '<a class="btn" href="tel:' + esc(c.n) + '">Chiama</a><span>' + esc(c.v) + '</span>' : '<a class="btn" href="mailto:' + encodeURIComponent(c.v).replace('%40', '@') + '?subject=' + encodeURIComponent('Il tuo progetto, Emme Modeling') + '&body=' + encodeURIComponent(m) + '">Rispondi via email</a><span>' + esc(c.v) + '</span>') + '</div>' +
-    '<div class="rp-ac"><div class="rp-st" role="group" aria-label="Stato">' + STATI.map(x => '<button type="button" data-s="' + x + '" aria-pressed="' + (r.stato === x) + '">' + x + '</button>').join('') + '</div><button type="button" class="rp-ln" id="el">Elimina</button></div><p class="rp-e" id="de" role="alert" style="padding:0 20px 18px" hidden>Non sono riuscito a salvare. Controlla la connessione e riprova.</p></div>';
+    '<div class="rp-ac"><div class="rp-st" role="group" aria-label="Stato">' + STATI.map(x => '<button type="button" data-s="' + x + '" aria-pressed="' + (r.stato === x) + '">' + x + '</button>').join('') + '</div><button type="button" class="rp-ln" id="el">Elimina</button></div>' +
+    '<div class="rp-ac"><button type="button" class="btn" id="pa">Porta nell’app</button><span id="pn" role="status">Per Clienti e commissioni</span></div><p class="rp-e" id="de" role="alert" style="padding:0 20px 18px" hidden>Non sono riuscito a salvare. Controlla la connessione e riprova.</p></div>';
   const errore = v => { $('de').hidden = !v; };
   $('bk').onclick = elenco;
   em.querySelectorAll('[data-s]').forEach(b => { b.onclick = async () => {
@@ -68,6 +69,12 @@ function dettaglio(r) {
     try { await F.updateDoc(r.rif, { stato: b.dataset.s }); r.stato = b.dataset.s; if (aperta === r) em.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
     catch (e) { if (aperta === r) errore(true); }
   }; });
+  $('pa').onclick = async e => {
+    const b = e.target, dillo = t => { if (aperta === r) $('pn').textContent = t; }; b.disabled = true; dillo('Preparo la richiesta…');
+    try { await scarica(r); dillo('Scaricata. Ora apri Clienti e commissioni e tocca “Importa richiesta”.'); }
+    catch (x) { dillo('Non sono riuscito a prepararla. Controlla la connessione e riprova.'); }
+    b.disabled = false;
+  };
   let sicuro = false;
   $('el').onclick = async e => {
     if (!sicuro) { sicuro = true; e.target.textContent = 'Tocca ancora per eliminare'; return; }
@@ -79,9 +86,26 @@ function dettaglio(r) {
   };
   if (r.nfoto) foto(r);
 }
+async function caricaFoto(r) {
+  if (!r.foto) r.foto = (await F.getDocs(F.collection(r.rif, 'foto'))).docs.map(d => url(d.data().img));
+  return r.foto;
+}
+/* Un solo file con testo, recapito, link e foto: lo legge "Importa richiesta" nell'app Clienti e commissioni.
+   L'app sta su claude.ai e non può collegarsi a Firebase, per questo si passa da un file. */
+const base64 = b => new Promise((ok, no) => { const l = new FileReader(); l.onload = () => ok(l.result); l.onerror = no; l.readAsDataURL(b); });
+async function scarica(r) {
+  const c = dove(r), foto = [], d = r.data && r.data.toDate ? r.data.toDate() : new Date(), z = n => String(n).padStart(2, '0');
+  if (r.nfoto) for (const u of await caricaFoto(r)) foto.push(await base64(await (await fetch(u)).blob()));
+  if (foto.length < r.nfoto) { r.foto = null; throw new Error('foto'); }
+  const o = { tipo: 'emme-richiesta', v: 1, id: r.id, nome: r.nome, testo: r.testo, contatto: r.contatto || '', telefono: c && c.t === 'tel' ? c.v : '', email: c && c.t === 'email' ? c.v : '',
+    link: indirizzo(r.link), data: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()), foto };
+  const a = document.createElement('a'), h = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' }));
+  a.href = h; a.download = 'richiesta-' + (r.nome.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'cliente') + '-' + o.data + '.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(h), 60000);
+}
 async function foto(r) {
   try {
-    if (!r.foto) r.foto = (await F.getDocs(F.collection(r.rif, 'foto'))).docs.map(d => url(d.data().img));
+    await caricaFoto(r);
     if (aperta !== r) return;
     $('ft').innerHTML = r.foto.map((u, i) => '<button type="button" data-f="' + i + '" aria-label="Ingrandisci immagine ' + (i + 1) + '"><img src="' + u + '" alt=""></button>').join('');
     $('ft').querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { gr.querySelector('img').src = r.foto[+b.dataset.f]; gr.showModal(); }; });
