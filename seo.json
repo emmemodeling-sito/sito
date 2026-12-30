@@ -150,14 +150,6 @@
       "canonical": false,
       "path": "/404"
     },
-    "raccontaci.html": {
-      "path": "/raccontaci",
-      "label": "Raccontaci il tuo progetto",
-      "title": "Raccontaci il tuo progetto · Emme Modeling",
-      "description": "Raccontami il progetto 3D che vorresti realizzare: scrivi due righe, aggiungi foto o disegni e invia. Ti rispondo di persona nelle prossime ore.",
-      "schema_type": "WebPage",
-      "breadcrumb": "Raccontaci il tuo progetto"
-    },
     "richieste.html": {
       "path": "/richieste",
       "label": "Le tue richieste",
@@ -167,11 +159,22 @@
       "breadcrumb": "Le tue richieste",
       "robots": "noindex, nofollow",
       "sitemap": false
+    },
+    "friends.html": {
+      "path": "/friends",
+      "label": "Emme Friends",
+      "title": "Emme Friends · Emme Modeling",
+      "description": "Lo spazio riservato agli amici di Emme Modeling.",
+      "schema_type": "WebPage",
+      "breadcrumb": "Emme Friends",
+      "robots": "noindex, nofollow",
+      "sitemap": false
     }
   },
   "exclude": [
     "_lavori-in-corso/",
-    "tools/"
+    "tools/",
+    "raccontaci.html"
   ],
   "_info_url": "Gli URL pubblici sono senza .html (GitHub Pages serve /progetti dal file progetti.html). Nei link interni usare sempre /progetti, /recensioni, /sitemap."
 }

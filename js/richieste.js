@@ -1,6 +1,6 @@
-// Pagina privata di Maico (/richieste): legge le richieste inviate da /raccontaci.
+// Pagina privata di Maico (/richieste): legge le richieste inviate da /friends e sceglie la password di Emme Friends.
 import cfg, { ADMIN_EMAIL } from './firebase-config.js';
-import { esc, dove, CDN } from './richieste-comune.js';
+import { esc, dove, codice, CDN } from './richieste-comune.js?v=202612301130';
 
 const $ = i => document.getElementById(i), STATI = ['Nuova', 'In corso', 'Chiusa'];
 const em = $('em'), gr = $('gr');
@@ -42,9 +42,9 @@ async function aggiorna() {
 }
 function elenco() {
   aperta = null; em.className = 'rp-em';
-  em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="ag">Aggiorna</button><button type="button" class="rp-ln" id="us">Esci</button></div>' +
+  em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="fr">Emme Friends</button><button type="button" class="rp-ln" id="ag">Aggiorna</button><button type="button" class="rp-ln" id="us">Esci</button></div>' +
     (richieste.length ? '<div class="rp-em li">' + richieste.map((r, i) => '<button type="button" class="rp-it" data-i="' + i + '"><span class="rp-min">' + (r.mu ? '<img src="' + r.mu + '" alt="">' : esc(r.nome.charAt(0).toUpperCase())) + '</span><span><b>' + esc(r.nome) + '</b><span class="tx">' + esc(r.testo) + '</span><small><i>' + esc(r.stato) + '</i> · ' + quando(r) + ' · ' + imm(r.nfoto) + '</small></span></button>').join('') + '</div>' : '<p>Nessuna richiesta, per ora.</p>');
-  $('ag').onclick = apri; $('us').onclick = () => A.signOut(auth);
+  $('fr').onclick = friends; $('ag').onclick = apri; $('us').onclick = () => A.signOut(auth);
   em.querySelectorAll('.rp-it').forEach(b => { b.onclick = () => { dettaglio(richieste[+b.dataset.i]); scrollTo(0, 0); }; });
 }
 async function apri() {
@@ -87,6 +87,32 @@ async function foto(r) {
   } catch (e) { if (aperta === r) $('ft').innerHTML = '<p>Non riesco a caricare le immagini. Riprova tra poco.</p>'; }
 }
 gr.onclick = () => gr.close();
+
+/* ---------- Emme Friends: una sola password, uguale per tutti i clienti */
+async function friends() {
+  avviso('Caricamento…'); let vecchi;
+  try { vecchi = (await F.getDocs(F.collection(db, 'accessi'))).docs; }
+  catch (e) { return avviso('Non riesco a caricare la password. Controlla la connessione e ricarica la pagina.'); }
+  vedi(vecchi, '');
+}
+function vedi(vecchi, ok) {
+  const ora = vecchi.length ? vecchi[0].data().password : ''; aperta = null; em.className = 'rp-em';
+  em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="bk">Tutte le richieste</button></div>' +
+    '<form class="rp-lg rp-c fine" id="fp" novalidate><label for="np">Password di Emme Friends</label><input type="text" id="np" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + esc(ora) + '">' +
+    '<p class="rp-n">' + (ora ? 'È la password che dai ai tuoi clienti. Se la cambi, quella vecchia smette subito di funzionare.' : 'Scegli la password da dare ai tuoi clienti. Finché non la salvi non entra nessuno.') + '</p>' +
+    '<p class="rp-e" id="fe" role="alert" hidden></p><button class="btn" type="submit">Salva</button><p class="rp-n" role="status">' + esc(ok) + '</p></form>';
+  $('bk').onclick = elenco;
+  $('fp').onsubmit = async e => {
+    e.preventDefault(); const p = $('np').value.trim(), dillo = t => { $('fe').textContent = t; $('fe').hidden = !t; }, b = e.target.querySelector('.btn');
+    if (p.length < 5) { dillo('Usa almeno 5 caratteri.'); $('np').focus(); return; }
+    dillo(''); b.disabled = true;
+    try {
+      const id = await codice(p), w = F.writeBatch(db); vecchi.forEach(d => { if (d.id !== id) w.delete(d.ref); });
+      w.set(F.doc(db, 'accessi', id), { password: p }); await w.commit();
+      vedi((await F.getDocs(F.collection(db, 'accessi'))).docs, 'Salvata.');
+    } catch (x) { b.disabled = false; dillo('Non sono riuscito a salvare. Controlla la connessione e riprova.'); }
+  };
+}
 
 /* ---------- avvio */
 (async () => {

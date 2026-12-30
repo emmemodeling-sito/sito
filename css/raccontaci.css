@@ -1,4 +1,4 @@
-/* Raccontaci il tuo progetto (/raccontaci) e richieste ricevute (/richieste) */
+/* Emme Friends (/friends) e richieste ricevute (/richieste) */
 .rp [hidden]{display:none!important}
 .rp{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding-top:44px;padding-bottom:72px}
 .rp-i img{display:block;width:min(46%,190px);height:auto;margin:0 0 26px}
@@ -90,5 +90,6 @@
 /* accesso alle richieste */
 .rp-lg{max-width:420px}
 .rp-lg .btn{width:100%;margin-top:16px!important;padding:17px 30px;font-size:1rem}
+.rp-lg input[type=password]:focus{outline:none;border-color:var(--g)}
 .rp-lg input[type=password]{display:block;width:100%;background:#0a0c0d;border:1px solid var(--l);border-radius:12px;color:#fff;font:inherit;font-size:1.05rem;line-height:1.6;padding:14px 16px}
 .rp-hd{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
