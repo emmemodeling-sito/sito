@@ -100,7 +100,9 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
     });
     var n = foto.length; g.classList.toggle('con', n > 0); $('dz').hidden = n >= MAXF; $('dt').textContent = n ? 'Aggiungi' : 'Aggiungi foto o disegni'; $('cn').textContent = n ? n + ' di ' + MAXF : 'facoltative'; passi();
   }
-  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c4').classList.toggle('pieno', !!indirizzo($('lk').value)); $('c3').classList.toggle('pieno', foto.length > 0); }
+  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c4').classList.toggle('pieno', !!indirizzo($('lk').value)); $('c3').classList.toggle('pieno', foto.length > 0); costruisci(); }
+  /* Il cubo sull'invito cresce man mano che il cliente compila */
+  function costruisci() { var p = document.querySelectorAll('#f .rp-c.pieno').length; if (!$('cu').firstChild) $('cu').innerHTML = cubo(); stampa([.2, .4, .65, .85, 1][p], $('cu')); }
   $('fi').onchange = function () { aggiungi(this.files); this.value = ''; };
   ['dragover', 'dragenter'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); $('dz').classList.add('drag'); }); });
   ['dragleave', 'drop'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); if (e === 'drop' || !$('f').contains(v.relatedTarget)) $('dz').classList.remove('drag'); }); });
@@ -123,7 +125,7 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
     for (var i = 0; i < STR; i++) { var z = i / (STR - 1); h += '<path class="st" visibility="hidden" d="M' + p(0, 1, z) + 'L' + p(1, 1, z) + 'L' + p(1, 0, z) + (i === STR - 1 ? 'L' + p(0, 0, z) + 'Z' : '') + '"/>'; }
     return '<svg viewBox="0 0 200 200" aria-hidden="true">' + h + '</svg>';
   }
-  function stampa(q) { $('ok').querySelectorAll('.st').forEach(function (x, i) { x.setAttribute('visibility', i < q * STR ? 'visible' : 'hidden'); }); }
+  function stampa(q, dove) { (dove || $('ok')).querySelectorAll('.st').forEach(function (x, i) { x.setAttribute('visibility', i < q * STR ? 'visible' : 'hidden'); }); }
   $('f').onsubmit = function (e) {
     e.preventDefault(); if (invio) return;
     var no = $('no').value.trim(), de = $('de').value.trim(), lk = $('lk').value.trim(), b1 = !no, b2 = de.length < 10, b4 = !!lk && !indirizzo(lk);
