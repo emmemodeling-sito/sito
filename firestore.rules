@@ -1,7 +1,7 @@
 rules_version = '2';
 // Regole di sicurezza di emmemodeling.com (area clienti e "Raccontaci il tuo progetto").
 // Da incollare in console.firebase.google.com > Firestore Database > Regole > Pubblica.
-// PRIMA creare l'utente emmemodeling@gmail.com in Authentication: chi ha quell'accesso vede tutto.
+// In Authentication > Impostazioni la registrazione autonoma e' disattivata: gli accessi li crea solo Maico.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
