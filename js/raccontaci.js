@@ -164,5 +164,52 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
 
   try { var b = JSON.parse(localStorage.getItem('emme-bozza')); if (Array.isArray(b)) { $('no').value = b[0] || ''; $('de').value = b[1] || ''; $('lk').value = b[2] || ''; } } catch (e) {}
   passi(); alto();
+  /* Monitor sull'invito: stesso disegno e stesse animazioni della home (js/main.js) */
+  (function () {
+    var sv = document.querySelector('.mon'); if (!sv) return;
+    var G = Math.PI * 2, pezzo = [], righe = [], fori = [], i, vivo = true, t0 = performance.now();
+    function cerchio(r, z, x, y, n) { for (var o = [], q = 0; q <= n; q++) o.push([(x || 0) + r * Math.cos(q / n * G), (y || 0) + r * Math.sin(q / n * G), z]); return o; }
+    [[1, 0], [1, .22], [.56, .22], [.56, .75], [.3, .75], [.3, 0]].forEach(function (a) { pezzo.push(cerchio(a[0], a[1], 0, 0, 30)); });
+    for (i = 0; i < 4; i++) {
+      var c = Math.cos(i * G / 4), s = Math.sin(i * G / 4), b = i * G / 4 + .785;
+      righe.push([[c, s, 0], [c, s, .22]], [[.56 * c, .56 * s, .22], [.56 * c, .56 * s, .75]]);
+      fori.push([Math.cos(b) * .78, Math.sin(b) * .78]); pezzo.push(cerchio(.08, .22, fori[i][0], fori[i][1], 12));
+    }
+    function linea(o, pr) { return 'M' + o.map(pr).join('L'); }
+    function tutto(pr) { return pezzo.concat(righe).map(function (o) { return linea(o, pr); }).join(''); }
+    // Monitor verticale: il pezzo ruota
+    function ruota(t) {
+      var ct = Math.cos(-1.1), st = Math.sin(-1.1);
+      $('cadm').setAttribute('d', tutto(function (p) {
+        var y = p[1] * ct - (p[2] - .37) * st, z = p[1] * st + (p[2] - .37) * ct;
+        return (76 + (p[0] * Math.cos(t) + z * Math.sin(t)) * 40).toFixed(1) + ' ' + (82 + (y + .25 * (z * Math.cos(t) - p[0] * Math.sin(t))) * 40).toFixed(1);
+      }));
+    }
+    // Monitor orizzontale: le viti escono e rientrano
+    function viti(e) {
+      function pr(p) { var x = p[0] * Math.cos(.55) - p[1] * Math.sin(.55), y = p[0] * Math.sin(.55) + p[1] * Math.cos(.55); return (267 + x * 46).toFixed(1) + ' ' + (112 + (y * Math.cos(1.05) - (p[2] - .35) * Math.sin(1.05)) * 46).toFixed(1); }
+      var d = tutto(pr), su = .34 + e * .55;
+      fori.forEach(function (h) {
+        var x = h[0], y = h[1];
+        [[.13, su + .3, su + .38], [.07, su, su + .3]].forEach(function (v) {
+          d += linea(cerchio(v[0], v[1], x, y, 12), pr) + linea(cerchio(v[0], v[2], x, y, 12), pr);
+          [-v[0], v[0]].forEach(function (l) { d += linea([[x + l, y, v[1]], [x + l, y, v[2]]], pr); });
+        });
+        if (e > .05) d += linea([[x, y, .22], [x, y, su]], pr);
+      });
+      $('cadx').setAttribute('d', d);
+    }
+    ruota(.6); viti(1); if (calmo) return;
+    function giro(n) {
+      if (!vivo) return;
+      var k = Math.max(0, n - t0) / 7000 % 1, e = k < .4 ? k / .4 : k < .6 ? 1 : k < .95 ? 1 - (k - .6) / .35 : 0;
+      ruota((n - t0) / 2600); viti(e * e * (3 - 2 * e)); requestAnimationFrame(giro);
+    }
+    requestAnimationFrame(giro);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      var v = e[e.length - 1].isIntersecting; sv.classList.toggle('off', !v);
+      if (v && !vivo) { vivo = true; requestAnimationFrame(giro); } else vivo = v;
+    }).observe(sv);
+  })();
   if (document.fonts) document.fonts.ready.then(alto);
 })();
