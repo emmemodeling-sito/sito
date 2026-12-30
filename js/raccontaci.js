@@ -1,7 +1,7 @@
 // Emme Friends (/friends): dopo la password, invia nome, descrizione e foto a Firestore.
 // Le richieste si leggono solo in /richieste (vedi firestore.rules).
 import cfg, { ADMIN_EMAIL, RECAPTCHA_KEY } from './firebase-config.js';
-import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612301130';
+import { esc, recapito, dove, codice, indirizzo, CDN } from './richieste-comune.js?v=202612301200';
 
 (function () {
   var $ = function (i) { return document.getElementById(i); }, MAXF = 8, MAXB = 700000;
@@ -38,10 +38,11 @@ import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612
   var sospeso = null;
   async function spedisci(r) {
     var x = await entro(carica(), 30000), F = x.F;
-    var chiave = JSON.stringify([r.nome, r.testo, r.foto.map(function (f) { return f.url; })]);
+    var chiave = JSON.stringify([r.nome, r.testo, r.link, r.foto.map(function (f) { return f.url; })]);
     var ripeto = !!sospeso && sospeso.chiave === chiave;
     var rif = ripeto ? sospeso.rif : F.doc(F.collection(x.db, 'richieste')), b = F.writeBatch(x.db);
     var d = { nome: r.nome, testo: r.testo, contatto: '', nfoto: r.foto.length, stato: 'Nuova', data: F.serverTimestamp(), accesso: accesso };
+    if (r.link) d.link = r.link;
     var m = r.foto.length ? await miniatura(r.foto[0].url) : null; if (m) d.mini = await byte(F, m);
     b.set(rif, d);
     for (var i = 0; i < r.foto.length; i++) b.set(F.doc(rif, 'foto', String(i)), { img: await byte(F, r.foto[i].blob) });
@@ -100,7 +101,7 @@ import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612
     });
     var n = foto.length; g.classList.toggle('con', n > 0); $('dz').hidden = n >= MAXF; $('dt').textContent = n ? 'Aggiungi' : 'Aggiungi foto o disegni'; $('cn').textContent = n ? n + ' di ' + MAXF : 'facoltative'; passi();
   }
-  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c3').classList.toggle('pieno', foto.length > 0); }
+  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c4').classList.toggle('pieno', !!indirizzo($('lk').value)); $('c3').classList.toggle('pieno', foto.length > 0); }
   $('fi').onchange = function () { aggiungi(this.files); this.value = ''; };
   ['dragover', 'dragenter'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); $('dz').classList.add('drag'); }); });
   ['dragleave', 'drop'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); if (e === 'drop' || !$('f').contains(v.relatedTarget)) $('dz').classList.remove('drag'); }); });
@@ -108,10 +109,12 @@ import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612
   $('de').addEventListener('paste', function (e) { var f = e.clipboardData && e.clipboardData.files; if (f && f.length) { e.preventDefault(); aggiungi(f); } });
 
   /* Bozza: se il cliente chiude per sbaglio, ritrova il testo */
-  function bozza() { try { localStorage.setItem('emme-bozza', JSON.stringify([$('no').value, $('de').value])); } catch (e) {} }
+  function bozza() { try { localStorage.setItem('emme-bozza', JSON.stringify([$('no').value, $('de').value, $('lk').value])); } catch (e) {} }
   function alto() { var t = $('de'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
   $('no').oninput = function () { carica(); err(1, false); passi(); bozza(); };
   $('de').oninput = function () { carica(); err(2, false); passi(); alto(); bozza(); };
+
+  $('lk').oninput = function () { carica(); err(4, false); passi(); bozza(); };
 
   /* Invio: un cubo viene stampato a strati, come il logo in home */
   var STR = 15;
@@ -124,17 +127,17 @@ import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612
   function stampa(q) { $('ok').querySelectorAll('.st').forEach(function (x, i) { x.setAttribute('visibility', i < q * STR ? 'visible' : 'hidden'); }); }
   $('f').onsubmit = function (e) {
     e.preventDefault(); if (invio) return;
-    var no = $('no').value.trim(), de = $('de').value.trim(), b1 = !no, b2 = de.length < 10;
-    err(1, b1); err(2, b2); if (b1 || b2) { $(b1 ? 'no' : 'de').focus(); return; }
+    var no = $('no').value.trim(), de = $('de').value.trim(), lk = $('lk').value.trim(), b1 = !no, b2 = de.length < 10, b4 = !!lk && !indirizzo(lk);
+    err(1, b1); err(2, b2); err(4, b4); if (b1 || b2 || b4) { $(b1 ? 'no' : b2 ? 'de' : 'lk').focus(); return; }
     invio = true; err0('');
-    corrente = { nome: no, testo: de, contatto: '', foto: foto.slice() };
+    corrente = { nome: no, testo: de, link: indirizzo(lk), contatto: '', foto: foto.slice() };
     $('ok').innerHTML = cubo() + '<div id="tk" aria-live="polite"><h2>Invio in corso…</h2></div>'; mostra(); su();
     var t0 = performance.now(), finito = false;
     // Il cubo sale mentre i dati partono e si completa solo quando sono arrivati davvero.
     (function giro() { if (finito) return; stampa(.9 * (1 - Math.exp(-(performance.now() - t0) / 1300))); setTimeout(giro, 60); })();
     Promise.all([spedisci(corrente), new Promise(function (ok) { setTimeout(ok, calmo ? 0 : 1500); })]).then(function () {
       finito = true; stampa(1); invio = false; foto.forEach(function (f) { URL.revokeObjectURL(f.url); });
-      $('no').value = $('de').value = ''; foto = []; bozza(); griglia(); alto(); fatto();
+      $('no').value = $('de').value = $('lk').value = ''; foto = []; bozza(); griglia(); alto(); fatto();
     }, function (x) {
       finito = true; invio = false; corrente = null; mostra();
       if (x && x.code === 'permission-denied') return entra('La password è cambiata. Chiedi a Maico quella nuova: quello che hai scritto resta qui.');
@@ -161,7 +164,7 @@ import { esc, recapito, dove, codice, CDN } from './richieste-comune.js?v=202612
   function err0(t) { $('e0').textContent = t; $('e0').hidden = !t; }
   function mostra() { $('app').classList.toggle('inv', !!corrente); $('f').hidden = !!corrente; $('ok').hidden = !corrente; }
 
-  try { var b = JSON.parse(localStorage.getItem('emme-bozza')); if (Array.isArray(b)) { $('no').value = b[0] || ''; $('de').value = b[1] || ''; } } catch (e) {}
+  try { var b = JSON.parse(localStorage.getItem('emme-bozza')); if (Array.isArray(b)) { $('no').value = b[0] || ''; $('de').value = b[1] || ''; $('lk').value = b[2] || ''; } } catch (e) {}
   passi(); alto();
 
   /* Ingresso con la password, ricordata su questo dispositivo finché Maico non la cambia */

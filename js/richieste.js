@@ -1,6 +1,6 @@
 // Pagina privata di Maico (/richieste): legge le richieste inviate da /friends e sceglie la password di Emme Friends.
 import cfg, { ADMIN_EMAIL } from './firebase-config.js';
-import { esc, dove, codice, CDN } from './richieste-comune.js?v=202612301130';
+import { esc, dove, codice, indirizzo, CDN } from './richieste-comune.js?v=202612301200';
 
 const $ = i => document.getElementById(i), STATI = ['Nuova', 'In corso', 'Chiusa'];
 const em = $('em'), gr = $('gr');
@@ -54,9 +54,10 @@ async function apri() {
 
 /* ---------- una richiesta */
 function dettaglio(r) {
-  aperta = r; const c = dove(r), m = 'Ciao ' + r.nome.split(/\s+/)[0] + ', ho guardato il tuo progetto. ';
+  aperta = r; const c = dove(r), lk = indirizzo(r.link), m = 'Ciao ' + r.nome.split(/\s+/)[0] + ', ho guardato il tuo progetto. ';
   em.className = 'rp-em';
   em.innerHTML = '<div><button type="button" class="rp-ln" id="bk">Tutte le richieste</button></div><div class="rp-dt"><div><h2>' + esc(r.nome) + '</h2><p>' + quando(r) + '</p></div><div><p class="or">' + esc(r.testo) + '</p></div>' +
+    (lk ? '<div><p>Link del modello da modificare</p><a class="lk" href="' + esc(lk) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(lk) + '</a></div>' : '') +
     (r.nfoto ? '<div class="ft" id="ft"><p>Carico le immagini…</p></div>' : '') +
     '<div class="rp-ac">' + (!c ? '<p>Il cliente non ha lasciato un recapito.</p>' : c.t === 'tel' ? '<a class="btn" href="tel:' + esc(c.n) + '">Chiama</a><span>' + esc(c.v) + '</span>' : '<a class="btn" href="mailto:' + encodeURIComponent(c.v).replace('%40', '@') + '?subject=' + encodeURIComponent('Il tuo progetto, Emme Modeling') + '&body=' + encodeURIComponent(m) + '">Rispondi via email</a><span>' + esc(c.v) + '</span>') + '</div>' +
     '<div class="rp-ac"><div class="rp-st" role="group" aria-label="Stato">' + STATI.map(x => '<button type="button" data-s="' + x + '" aria-pressed="' + (r.stato === x) + '">' + x + '</button>').join('') + '</div><button type="button" class="rp-ln" id="el">Elimina</button></div><p class="rp-e" id="de" role="alert" style="padding:0 20px 18px" hidden>Non sono riuscito a salvare. Controlla la connessione e riprova.</p></div>';
