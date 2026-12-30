@@ -100,9 +100,7 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
     });
     var n = foto.length; g.classList.toggle('con', n > 0); $('dz').hidden = n >= MAXF; $('dt').textContent = n ? 'Aggiungi' : 'Aggiungi foto o disegni'; $('cn').textContent = n ? n + ' di ' + MAXF : 'facoltative'; passi();
   }
-  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c4').classList.toggle('pieno', !!indirizzo($('lk').value)); $('c3').classList.toggle('pieno', foto.length > 0); costruisci(); }
-  /* Il cubo sull'invito cresce man mano che il cliente compila */
-  function costruisci() { var p = document.querySelectorAll('#f .rp-c.pieno').length; if (!$('cu').firstChild) $('cu').innerHTML = cubo(); stampa([.2, .4, .65, .85, 1][p], $('cu')); }
+  function passi() { $('c1').classList.toggle('pieno', !!$('no').value.trim()); $('c2').classList.toggle('pieno', $('de').value.trim().length > 9); $('c4').classList.toggle('pieno', !!indirizzo($('lk').value)); $('c3').classList.toggle('pieno', foto.length > 0); }
   $('fi').onchange = function () { aggiungi(this.files); this.value = ''; };
   ['dragover', 'dragenter'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); $('dz').classList.add('drag'); }); });
   ['dragleave', 'drop'].forEach(function (e) { $('f').addEventListener(e, function (v) { v.preventDefault(); if (e === 'drop' || !$('f').contains(v.relatedTarget)) $('dz').classList.remove('drag'); }); });
@@ -125,7 +123,7 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
     for (var i = 0; i < STR; i++) { var z = i / (STR - 1); h += '<path class="st" visibility="hidden" d="M' + p(0, 1, z) + 'L' + p(1, 1, z) + 'L' + p(1, 0, z) + (i === STR - 1 ? 'L' + p(0, 0, z) + 'Z' : '') + '"/>'; }
     return '<svg viewBox="0 0 200 200" aria-hidden="true">' + h + '</svg>';
   }
-  function stampa(q, dove) { (dove || $('ok')).querySelectorAll('.st').forEach(function (x, i) { x.setAttribute('visibility', i < q * STR ? 'visible' : 'hidden'); }); }
+  function stampa(q) { $('ok').querySelectorAll('.st').forEach(function (x, i) { x.setAttribute('visibility', i < q * STR ? 'visible' : 'hidden'); }); }
   $('f').onsubmit = function (e) {
     e.preventDefault(); if (invio) return;
     var no = $('no').value.trim(), de = $('de').value.trim(), lk = $('lk').value.trim(), b1 = !no, b2 = de.length < 10, b4 = !!lk && !indirizzo(lk);
@@ -166,5 +164,28 @@ import { esc, recapito, dove, indirizzo, CDN } from './richieste-comune.js?v=202
 
   try { var b = JSON.parse(localStorage.getItem('emme-bozza')); if (Array.isArray(b)) { $('no').value = b[0] || ''; $('de').value = b[1] || ''; $('lk').value = b[2] || ''; } } catch (e) {}
   passi(); alto();
+  /* Stampante sull'invito: stesso disegno e stessa animazione della home (js/main.js) */
+  (function () {
+    var sv = document.querySelector('.st3'), r = sv && sv.querySelector('.pcr'); if (!r) return;
+    var L = 30, TL = 900, T = L * TL + 4000, vivo = true, t0 = performance.now() + 2400;
+    function set(h, o, stampa) {
+      var z = 50 - h, w = h < 10 ? 22 : 12; r.setAttribute('y', 164 - h); r.setAttribute('height', h);
+      $('arm').setAttribute('transform', 'translate(0 ' + z + ')'); $('ph2').setAttribute('transform', 'translate(' + o.toFixed(1) + ' 0)');
+      $('fil').setAttribute('d', 'M700 96C700 ' + (40 + z * .6).toFixed(1) + ' ' + (620 + o).toFixed(1) + ' ' + (40 + z * .6).toFixed(1) + ' ' + (590 + o).toFixed(1) + ' ' + (98 + z));
+      $('lay').setAttribute('d', stampa ? 'M' + (590 - w) + ' ' + (164 - h) + 'H' + (590 + o).toFixed(1) : '');
+    }
+    if (calmo) return set(L, 0, false);
+    function giro(n) {
+      if (!vivo) return;
+      var t = Math.max(0, n - t0) % T, k = Math.floor(t / TL), w = k < 9 ? 22 : 12;
+      if (k < L) set(k + 1, -w + 2 * w * (t % TL) / TL, true); else set(L, 0, false);
+      requestAnimationFrame(giro);
+    }
+    requestAnimationFrame(giro);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      var v = e[e.length - 1].isIntersecting; sv.classList.toggle('off', !v);
+      if (v && !vivo) { vivo = true; requestAnimationFrame(giro); } else vivo = v;
+    }).observe(sv);
+  })();
   if (document.fonts) document.fonts.ready.then(alto);
 })();

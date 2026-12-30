@@ -103,10 +103,6 @@
 .vip{background:radial-gradient(900px 520px at 12% 0,rgba(57,255,20,.1),transparent 70%),radial-gradient(circle,rgba(200,255,190,.07) 1px,transparent 1.3px) 0 0/22px 22px}
 .vip .rp-i{position:relative;border:1px solid rgba(57,255,20,.38);border-radius:22px;padding:30px 30px 0;overflow:hidden;background:linear-gradient(155deg,#0d1a0c,#070a08 46%,#050606);box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 46px rgba(57,255,20,.09)}
 .vip .rp-i picture img{width:150px;margin:0 0 34px}
-.vip .cu{position:absolute;top:12px;right:16px;width:112px}
-.vip .cu svg{display:block;width:100%;height:auto;overflow:visible}
-.vip .cu .st{fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.vip .cu .gh{fill:none;stroke:#34503a;stroke-width:1.5;stroke-linejoin:round}
 .vip .rp-i h1.fr{position:relative;margin:28px -30px 0;padding:20px 30px;border-top:1.5px dashed rgba(57,255,20,.38);background:rgba(57,255,20,.06)}
 .vip .rp-f{border:1px solid var(--l);border-radius:22px;padding:32px 30px 22px;background:#070909}
 .vip .rp-f .rp-c::before{background:#070909}.vip .rp-f .rp-c.pieno::before{background:var(--g)}
@@ -115,7 +111,13 @@
 .vip .rp-ok{border:1px solid var(--l);border-radius:22px;padding:30px;background:#070909;max-width:none}
 @media(min-width:900px){.vip .rp{gap:36px;padding-top:56px}.vip .rp-i{position:sticky;top:90px}}
 @media(max-width:899px){.vip .rp{gap:18px;padding-top:22px}.vip .inv .rp-i .fr{display:none!important}.vip .inv .rp-i{padding-bottom:4px}}
-@media(max-width:560px){.vip .rp-i{padding:22px 20px 0;border-radius:18px}.vip .rp-i picture img{width:128px;margin-bottom:24px}.vip .cu{width:88px;top:8px;right:10px}.vip .rp-i h1.fr{margin:18px -20px 0;padding:15px 20px}.vip .rp-f,.vip .rp-ok{padding:24px 18px 14px;border-radius:18px}}
+@media(max-width:560px){.vip .rp-i{padding:22px 20px 0;border-radius:18px}.vip .rp-i picture img{width:128px;margin-bottom:24px}.vip .rp-i h1.fr{margin:18px -20px 0;padding:15px 20px}.vip .rp-f,.vip .rp-ok{padding:24px 18px 14px;border-radius:18px}}
 .vip .rp-i p.fr.es b{font-size:clamp(1.6rem,7.2vw,2.4rem)}
 .vip .rp-pv summary u{white-space:nowrap}
-@media(max-width:899px){.vip .inv .cu{display:none}}
+/* stampante animata, la stessa della home */
+.vip .st3{position:absolute;top:22px;right:16px;width:158px;margin:0}
+.js .vip .st3 .one{animation-duration:1.8s;animation-delay:.3s}
+.vip .st3 .prt,.vip .st3 .spk{animation-delay:1.9s}.vip .st3 .fil{animation-delay:1.9s!important}
+.vip .rp-i picture img{width:128px;margin-bottom:58px}
+@media(max-width:899px){.vip .inv .st3{display:none}.vip .inv .rp-i picture img{margin-bottom:18px}}
+@media(max-width:560px){.vip .st3{top:16px;right:12px;width:138px}.vip .rp-i picture img{width:116px;margin-bottom:44px}}
