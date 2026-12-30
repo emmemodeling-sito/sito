@@ -149,6 +149,24 @@
       "sitemap": false,
       "canonical": false,
       "path": "/404"
+    },
+    "raccontaci.html": {
+      "path": "/raccontaci",
+      "label": "Raccontaci il tuo progetto",
+      "title": "Raccontaci il tuo progetto · Emme Modeling",
+      "description": "Raccontami il progetto 3D che vorresti realizzare: scrivi due righe, aggiungi foto o disegni e invia. Ti rispondo di persona nelle prossime ore.",
+      "schema_type": "WebPage",
+      "breadcrumb": "Raccontaci il tuo progetto"
+    },
+    "richieste.html": {
+      "path": "/richieste",
+      "label": "Le tue richieste",
+      "title": "Le tue richieste · Emme Modeling",
+      "description": "Pagina riservata con le richieste ricevute da Emme Modeling.",
+      "schema_type": "WebPage",
+      "breadcrumb": "Le tue richieste",
+      "robots": "noindex, nofollow",
+      "sitemap": false
     }
   },
   "exclude": [

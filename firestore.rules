@@ -1,0 +1,54 @@
+rules_version = '2';
+// Regole di sicurezza di emmemodeling.com (area clienti e "Raccontaci il tuo progetto").
+// Da incollare in console.firebase.google.com > Firestore Database > Regole > Pubblica.
+// In Authentication > Impostazioni la registrazione autonoma e' disattivata: gli accessi li crea solo Maico.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'emmemodeling@gmail.com';
+    }
+    match /ordini/{id} {
+      // Il cliente vede solo i suoi ordini; solo Maico crea, modifica ed elimina.
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.email == request.auth.token.email);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Richieste inviate da /raccontaci: chiunque può mandarne una, solo Maico può leggerle.
+    match /richieste/{id} {
+      function testo(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'testo', 'contatto', 'nfoto', 'mini', 'stato', 'data'])
+        && request.resource.data.keys().hasAll(['nome', 'testo', 'contatto', 'nfoto', 'stato', 'data'])
+        && testo(request.resource.data.nome, 1, 60)
+        && testo(request.resource.data.testo, 10, 4000)
+        && testo(request.resource.data.contatto, 0, 120)
+        && request.resource.data.nfoto is int
+        && request.resource.data.nfoto >= 0 && request.resource.data.nfoto <= 8
+        && (!('mini' in request.resource.data)
+          || (request.resource.data.mini is bytes && request.resource.data.mini.size() <= 40000))
+        && request.resource.data.stato == 'Nuova'
+        && request.resource.data.data == request.time;
+      allow update: if (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stato'])
+          && request.resource.data.stato in ['Nuova', 'In corso', 'Chiusa'])
+        // "Dove ti rispondo?": il cliente aggiunge il recapito una volta sola, entro un'ora.
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['contatto'])
+          && resource.data.contatto in ['', request.resource.data.contatto]
+          && testo(request.resource.data.contatto, 5, 120)
+          && request.time < resource.data.data + duration.value(1, 'h'));
+
+      // Le foto si possono caricare solo insieme alla loro richiesta (al massimo 8).
+      match /foto/{n} {
+        allow read, delete: if isAdmin();
+        allow create: if n in ['0', '1', '2', '3', '4', '5', '6', '7']
+          && request.resource.data.keys().hasOnly(['img'])
+          && request.resource.data.img is bytes
+          && request.resource.data.img.size() <= 750000
+          && !exists(/databases/$(database)/documents/richieste/$(id))
+          && getAfter(/databases/$(database)/documents/richieste/$(id)).data.data == request.time;
+      }
+    }
+  }
+}
