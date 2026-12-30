@@ -1,10 +1,10 @@
-// Pagina privata di Maico (/richieste): legge le richieste inviate da /friends e crea gli accessi a Emme Friends.
+// Pagina privata di Maico (/richieste): legge le richieste inviate da /friends e sceglie la password di Emme Friends.
 import cfg, { ADMIN_EMAIL } from './firebase-config.js';
-import { esc, dove, codice, FRIENDS_URL, CDN } from './richieste-comune.js?v=202612301030';
+import { esc, dove, codice, CDN } from './richieste-comune.js?v=202612301130';
 
 const $ = i => document.getElementById(i), STATI = ['Nuova', 'In corso', 'Chiusa'];
 const em = $('em'), gr = $('gr');
-let A, F, auth, db, richieste = [], clienti = [], aperta = null;
+let A, F, auth, db, richieste = [], aperta = null;
 
 const quando = r => { const d = r.data && r.data.toDate ? r.data.toDate() : new Date(); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
 const imm = n => n ? n + (n === 1 ? ' immagine' : ' immagini') : 'nessuna immagine';
@@ -42,9 +42,9 @@ async function aggiorna() {
 }
 function elenco() {
   aperta = null; em.className = 'rp-em';
-  em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="cl">Emme Friends</button><button type="button" class="rp-ln" id="ag">Aggiorna</button><button type="button" class="rp-ln" id="us">Esci</button></div>' +
-    (richieste.length ? '<div class="rp-em li">' + richieste.map((r, i) => '<button type="button" class="rp-it" data-i="' + i + '"><span class="rp-min">' + (r.mu ? '<img src="' + r.mu + '" alt="">' : esc(r.nome.charAt(0).toUpperCase())) + '</span><span><b>' + esc(r.nome) + '</b><span class="tx">' + esc(r.testo) + '</span><small><i>' + esc(r.stato) + '</i> · ' + (r.cliente ? 'Emme Friends · ' : '') + quando(r) + ' · ' + imm(r.nfoto) + '</small></span></button>').join('') + '</div>' : '<p>Nessuna richiesta, per ora.</p>');
-  $('cl').onclick = apriClienti; $('ag').onclick = apri; $('us').onclick = () => A.signOut(auth);
+  em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="fr">Emme Friends</button><button type="button" class="rp-ln" id="ag">Aggiorna</button><button type="button" class="rp-ln" id="us">Esci</button></div>' +
+    (richieste.length ? '<div class="rp-em li">' + richieste.map((r, i) => '<button type="button" class="rp-it" data-i="' + i + '"><span class="rp-min">' + (r.mu ? '<img src="' + r.mu + '" alt="">' : esc(r.nome.charAt(0).toUpperCase())) + '</span><span><b>' + esc(r.nome) + '</b><span class="tx">' + esc(r.testo) + '</span><small><i>' + esc(r.stato) + '</i> · ' + quando(r) + ' · ' + imm(r.nfoto) + '</small></span></button>').join('') + '</div>' : '<p>Nessuna richiesta, per ora.</p>');
+  $('fr').onclick = friends; $('ag').onclick = apri; $('us').onclick = () => A.signOut(auth);
   em.querySelectorAll('.rp-it').forEach(b => { b.onclick = () => { dettaglio(richieste[+b.dataset.i]); scrollTo(0, 0); }; });
 }
 async function apri() {
@@ -58,7 +58,7 @@ function dettaglio(r) {
   em.className = 'rp-em';
   em.innerHTML = '<div><button type="button" class="rp-ln" id="bk">Tutte le richieste</button></div><div class="rp-dt"><div><h2>' + esc(r.nome) + '</h2><p>' + quando(r) + '</p></div><div><p class="or">' + esc(r.testo) + '</p></div>' +
     (r.nfoto ? '<div class="ft" id="ft"><p>Carico le immagini…</p></div>' : '') +
-    '<div class="rp-ac">' + (!c ? (r.cliente ? '<p>Fa parte di Emme Friends: rispondi dove vi sentite di solito.</p>' : '<p>Il cliente non ha lasciato un recapito.</p>') : c.t === 'tel' ? '<a class="btn" href="tel:' + esc(c.n) + '">Chiama</a><span>' + esc(c.v) + '</span>' : '<a class="btn" href="mailto:' + encodeURIComponent(c.v).replace('%40', '@') + '?subject=' + encodeURIComponent('Il tuo progetto, Emme Modeling') + '&body=' + encodeURIComponent(m) + '">Rispondi via email</a><span>' + esc(c.v) + '</span>') + '</div>' +
+    '<div class="rp-ac">' + (!c ? '<p>Il cliente non ha lasciato un recapito.</p>' : c.t === 'tel' ? '<a class="btn" href="tel:' + esc(c.n) + '">Chiama</a><span>' + esc(c.v) + '</span>' : '<a class="btn" href="mailto:' + encodeURIComponent(c.v).replace('%40', '@') + '?subject=' + encodeURIComponent('Il tuo progetto, Emme Modeling') + '&body=' + encodeURIComponent(m) + '">Rispondi via email</a><span>' + esc(c.v) + '</span>') + '</div>' +
     '<div class="rp-ac"><div class="rp-st" role="group" aria-label="Stato">' + STATI.map(x => '<button type="button" data-s="' + x + '" aria-pressed="' + (r.stato === x) + '">' + x + '</button>').join('') + '</div><button type="button" class="rp-ln" id="el">Elimina</button></div><p class="rp-e" id="de" role="alert" style="padding:0 20px 18px" hidden>Non sono riuscito a salvare. Controlla la connessione e riprova.</p></div>';
   const errore = v => { $('de').hidden = !v; };
   $('bk').onclick = elenco;
@@ -88,48 +88,30 @@ async function foto(r) {
 }
 gr.onclick = () => gr.close();
 
-/* ---------- Emme Friends: Maico sceglie i clienti, la password la prepara la pagina */
-const PAROLE = 'acero ambra anello aquila arco argine bosco brezza bussola cactus campo canoa carta cedro cigno ciliegia cobalto conca corallo cometa cubo delta duna edera elica faro felce fiume foglia gabbiano gelso ghiro giada ginepro girasole grano iris isola lago lampo lancia larice lepre lince luna magnete mandorla mare melo menta miele mirto monte neve nocciola nuvola oliva onda opale orca orso palma perla piuma pino ponte prato quarzo quercia radice ramo riccio riva rubino sabbia salice scoglio seme sole stella sughero tigre timone torre trama tulipano ulivo vela vento viola volpe zaffiro zenzero'.split(' ');
-const caso = n => { const m = Math.floor(4294967296 / n) * n; let x; do x = crypto.getRandomValues(new Uint32Array(1))[0]; while (x >= m); return x % n; };
-const nuovaPassword = () => [0, 0, 0].map(() => PAROLE[caso(PAROLE.length)]).join('-') + '-' + String(caso(1000)).padStart(3, '0');
-const invito = c => 'Ciao ' + c.nome.split(/\s+/)[0] + ', da oggi fai parte di Emme Friends. Quando hai un progetto in mente raccontamelo qui, con parole tue e qualche foto: ' + FRIENDS_URL + '\n\nNome: ' + c.nome + '\nPassword: ' + c.password + '\n\nMaico';
-async function apriClienti() {
-  avviso('Caricamento…');
-  try {
-    const s = await F.getDocs(F.collection(db, 'clienti'));
-    clienti = s.docs.map(d => ({ id: d.id, rif: d.ref, ...d.data() })).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
-    vediClienti();
-  } catch (e) { avviso('Non riesco a caricare gli accessi. Controlla la connessione e ricarica la pagina.'); }
+/* ---------- Emme Friends: una sola password, uguale per tutti i clienti */
+async function friends() {
+  avviso('Caricamento…'); let vecchi;
+  try { vecchi = (await F.getDocs(F.collection(db, 'accessi'))).docs; }
+  catch (e) { return avviso('Non riesco a caricare la password. Controlla la connessione e ricarica la pagina.'); }
+  vedi(vecchi, '');
 }
-function vediClienti(nuovo) {
-  aperta = null; em.className = 'rp-em';
+function vedi(vecchi, ok) {
+  const ora = vecchi.length ? vecchi[0].data().password : ''; aperta = null; em.className = 'rp-em';
   em.innerHTML = '<div class="rp-hd"><button type="button" class="rp-ln" id="bk">Tutte le richieste</button></div>' +
-    '<form class="rp-c fine rp-nc" id="nc" novalidate><label for="nn">Aggiungi un cliente</label><div><input type="text" id="nn" maxlength="60" placeholder="Nome" autocomplete="off"><button class="btn" type="submit">Crea accesso</button></div><p class="rp-e" id="ne" role="alert" hidden></p></form>' +
-    (clienti.length ? clienti.map((c, i) => '<div class="rp-cl' + (c === nuovo ? ' nu' : '') + '"><div><b>' + esc(c.nome) + '</b><small>Password: ' + esc(c.password) + '<br>' + (c.attivo ? 'Può mandarti progetti' : 'Accesso sospeso') + '</small></div><div class="rp-ac">' + (c.attivo ? '<button type="button" class="btn" data-a="invia" data-i="' + i + '">' + (navigator.share ? 'Manda l’invito' : 'Copia l’invito') + '</button>' : '') +
-      '<button type="button" class="rp-ln" data-a="attivo" data-i="' + i + '">' + (c.attivo ? 'Sospendi' : 'Riattiva') + '</button><button type="button" class="rp-ln" data-a="togli" data-i="' + i + '">Elimina</button></div></div>').join('') : '<p>Emme Friends è ancora vuoto.</p>');
-  const dillo = t => { $('ne').textContent = t; $('ne').hidden = !t; }, guasto = 'Non sono riuscito a salvare. Controlla la connessione e riprova.';
+    '<form class="rp-lg rp-c fine" id="fp" novalidate><label for="np">Password di Emme Friends</label><input type="text" id="np" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + esc(ora) + '">' +
+    '<p class="rp-n">' + (ora ? 'È la password che dai ai tuoi clienti. Se la cambi, quella vecchia smette subito di funzionare.' : 'Scegli la password da dare ai tuoi clienti. Finché non la salvi non entra nessuno.') + '</p>' +
+    '<p class="rp-e" id="fe" role="alert" hidden></p><button class="btn" type="submit">Salva</button><p class="rp-n" role="status">' + esc(ok) + '</p></form>';
   $('bk').onclick = elenco;
-  $('nc').onsubmit = async e => {
-    e.preventDefault(); const nome = $('nn').value.trim().replace(/\s+/g, ' '); if (!nome) { dillo('Scrivi il nome del cliente.'); $('nn').focus(); return; }
-    const b = e.target.querySelector('.btn'); b.disabled = true; dillo('');
-    try { const password = nuovaPassword(), id = await codice(nome, password), rif = F.doc(db, 'clienti', id); await F.setDoc(rif, { nome, password, attivo: true, data: F.serverTimestamp() }); const c = { id, rif, nome, password, attivo: true }; clienti.unshift(c); vediClienti(c); }
-    catch (x) { b.disabled = false; dillo(guasto); }
-  };
-  em.querySelectorAll('[data-a]').forEach(b => { b.onclick = async () => {
-    const c = clienti[+b.dataset.i], a = b.dataset.a; dillo('');
-    if (a === 'invia') {
-      if (navigator.share) { try { await navigator.share({ text: invito(c) }); return; } catch (x) { if (x.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(invito(c)); b.textContent = 'Copiato, ora incollalo nella chat'; } catch (x) { prompt('Copia l’invito', invito(c)); }
-      return;
-    }
-    if (a === 'togli' && !b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Tocca ancora per eliminare'; return; }
-    b.disabled = true;
+  $('fp').onsubmit = async e => {
+    e.preventDefault(); const p = $('np').value.trim(), dillo = t => { $('fe').textContent = t; $('fe').hidden = !t; }, b = e.target.querySelector('.btn');
+    if (p.length < 5) { dillo('Usa almeno 5 caratteri.'); $('np').focus(); return; }
+    dillo(''); b.disabled = true;
     try {
-      if (a === 'togli') { await F.deleteDoc(c.rif); clienti = clienti.filter(x => x !== c); }
-      else { await F.updateDoc(c.rif, { attivo: !c.attivo }); c.attivo = !c.attivo; }
-      vediClienti();
-    } catch (x) { b.disabled = false; dillo(guasto); }
-  }; });
+      const id = await codice(p), w = F.writeBatch(db); vecchi.forEach(d => { if (d.id !== id) w.delete(d.ref); });
+      w.set(F.doc(db, 'accessi', id), { password: p }); await w.commit();
+      vedi((await F.getDocs(F.collection(db, 'accessi'))).docs, 'Salvata.');
+    } catch (x) { b.disabled = false; dillo('Non sono riuscito a salvare. Controlla la connessione e riprova.'); }
+  };
 }
 
 /* ---------- avvio */

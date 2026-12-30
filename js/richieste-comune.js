@@ -11,12 +11,11 @@ export function dove(r) { return recapito(r.contatto || '') || recapito(r.testo)
 
 export const CDN = 'https://www.gstatic.com/firebasejs/13.5.0/';
 
-/* Emme Friends: nome e password diventano il codice del documento in Firestore (clienti/{codice}).
-   Senza conoscerli entrambi il codice non si può ricavare. */
-export const FRIENDS_URL = 'https://www.emmemodeling.com/friends';
-function piano(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-export async function codice(nome, password) {
-  var e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(piano(nome) + '|' + piano(password)), 'PBKDF2', false, ['deriveBits']);
+/* Emme Friends: dalla password si ricava il codice del documento in Firestore (accessi/{codice}).
+   La password non è scritta nel sito: la sceglie Maico in /richieste. */
+export async function codice(password) {
+  var e = new TextEncoder(), p = String(password || '').toLowerCase().replace(/\s+/g, '');
+  var k = await crypto.subtle.importKey('raw', e.encode(p), 'PBKDF2', false, ['deriveBits']);
   var b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('emme-friends'), iterations: 200000 }, k, 128);
   return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
 }

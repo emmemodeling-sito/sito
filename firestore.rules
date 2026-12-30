@@ -15,32 +15,28 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Emme Friends, i clienti scelti da Maico: il codice si ricava da nome e password (js/richieste-comune.js).
-    // Chi li conosce apre solo il proprio documento; l'elenco lo vede solo Maico.
-    match /clienti/{codice} {
-      allow get: if isAdmin() || resource.data.attivo == true;
+    // Password di Emme Friends: il codice del documento si ricava dalla password (js/richieste-comune.js).
+    // Chi la conosce apre il documento; elencarlo o cambiarlo può solo Maico.
+    match /accessi/{codice} {
+      allow get: if resource != null || isAdmin();
       allow list, delete: if isAdmin();
       allow create, update: if isAdmin()
         && codice.matches('[0-9a-f]{32}')
-        && request.resource.data.keys().hasOnly(['nome', 'password', 'attivo', 'data'])
-        && request.resource.data.password is string && request.resource.data.password.size() <= 40
-        && request.resource.data.nome is string
-        && request.resource.data.nome.size() >= 1 && request.resource.data.nome.size() <= 60
-        && request.resource.data.attivo is bool;
+        && request.resource.data.keys().hasOnly(['password'])
+        && request.resource.data.password is string && request.resource.data.password.size() <= 40;
     }
-    function invitato(codice, nome) {
+    function conPassword(codice) {
       return codice is string && codice.matches('[0-9a-f]{32}')
-        && get(/databases/$(database)/documents/clienti/$(codice)).data.attivo == true
-        && get(/databases/$(database)/documents/clienti/$(codice)).data.nome == nome;
+        && exists(/databases/$(database)/documents/accessi/$(codice));
     }
 
-    // Progetti inviati da /friends: li manda solo chi ha un accesso attivo, li legge solo Maico.
+    // Richieste inviate da /friends: le manda solo chi ha la password, le legge solo Maico.
     match /richieste/{id} {
       function testo(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
       allow read, delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['nome', 'testo', 'contatto', 'nfoto', 'mini', 'stato', 'data', 'cliente'])
-        && invitato(request.resource.data.cliente, request.resource.data.nome)
-        && request.resource.data.keys().hasAll(['nome', 'testo', 'contatto', 'nfoto', 'stato', 'data', 'cliente'])
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'testo', 'contatto', 'nfoto', 'mini', 'stato', 'data', 'accesso'])
+        && conPassword(request.resource.data.accesso)
+        && request.resource.data.keys().hasAll(['nome', 'testo', 'contatto', 'nfoto', 'stato', 'data', 'accesso'])
         && testo(request.resource.data.nome, 1, 60)
         && testo(request.resource.data.testo, 10, 4000)
         && testo(request.resource.data.contatto, 0, 120)
@@ -50,9 +46,14 @@ service cloud.firestore {
           || (request.resource.data.mini is bytes && request.resource.data.mini.size() <= 40000))
         && request.resource.data.stato == 'Nuova'
         && request.resource.data.data == request.time;
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stato'])
-        && request.resource.data.stato in ['Nuova', 'In corso', 'Chiusa'];
+      allow update: if (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stato'])
+          && request.resource.data.stato in ['Nuova', 'In corso', 'Chiusa'])
+        // "Dove ti rispondo?": il cliente aggiunge il recapito una volta sola, entro un'ora.
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['contatto'])
+          && resource.data.contatto in ['', request.resource.data.contatto]
+          && testo(request.resource.data.contatto, 5, 120)
+          && request.time < resource.data.data + duration.value(1, 'h'));
 
       // Le foto si possono caricare solo insieme alla loro richiesta (al massimo 8).
       match /foto/{n} {

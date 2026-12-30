@@ -90,14 +90,6 @@
 /* accesso alle richieste */
 .rp-lg{max-width:420px}
 .rp-lg .btn{width:100%;margin-top:16px!important;padding:17px 30px;font-size:1rem}
-.rp-lg input[type=password]:focus{outline:none;border-color:var(--g)}.rp-lg input+label{margin-top:20px}
+.rp-lg input[type=password]:focus{outline:none;border-color:var(--g)}
 .rp-lg input[type=password]{display:block;width:100%;background:#0a0c0d;border:1px solid var(--l);border-radius:12px;color:#fff;font:inherit;font-size:1.05rem;line-height:1.6;padding:14px 16px}
 .rp-hd{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
-/* Emme Friends: accessi creati da Maico */
-.rp-nc>div{display:grid;gap:12px}
-.rp-cl{border:1px solid var(--l);border-radius:14px;background:#0a0c0d;padding:18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
-.rp-cl.nu{border-color:var(--g)}
-.rp-cl b{display:block;color:#fff;font:600 1.12rem/1.3 "Space Grotesk","Inter",sans-serif;overflow-wrap:anywhere}
-.rp-cl small{color:var(--m);font-size:.88rem}
-.rp-cl .btn{padding:13px 20px;font-size:.92rem}
-@media(min-width:620px){.rp-nc>div{grid-template-columns:minmax(0,1fr) auto}.rp-nc{max-width:680px}}
