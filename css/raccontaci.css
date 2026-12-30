@@ -78,14 +78,14 @@
 @media(max-width:899px){.rp.inv .rp-i h1,.rp.inv .rp-i p{display:none}.rp.inv{gap:14px}.rp-ok svg{width:150px;height:150px;margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.rp-c::before,.rp-c::after{transition:none}.rp-g figure{animation:none}}
 .rp-ok .rp-c{padding:0}.rp-ok .rp-c label{font-size:1.25rem}.rp .rp-ok button.btn{margin-top:14px;width:100%;padding:17px 30px;font-size:1rem}.rp-ok .rp-c .rp-e{color:#ffb4a8;font-size:.92rem;margin:8px 0 0}
-/* testo di Emme Friends */
-.rp-i p.fr{color:#fff;font-size:1.12rem;line-height:1.5;font-weight:500;max-width:40ch;margin-top:0}
-.rp-i p.fr+p.fr{margin-top:14px}
-.rp-i p.fr.v{color:var(--g);font-weight:600}
-.rp-i p.fr.n{color:var(--txt);font-size:1rem;font-weight:400}
-.rp-i h1.fr{display:flex;align-items:center;gap:10px;font-size:1.12rem;line-height:1.3;letter-spacing:0;margin-top:22px}
+/* testo di Emme Friends: in grande a chi è riservata la pagina */
+.rp-i p.fr{color:#fff;font-size:1.05rem;line-height:1.5;max-width:42ch;margin-top:14px}
+.rp-i p.fr.es{font-size:1.15rem;font-weight:500;margin:0 0 22px}
+.rp-i p.fr.es b{display:block;margin:8px 0 12px;color:var(--g);font:700 clamp(1.9rem,8.2vw,2.75rem)/1.06 "Space Grotesk","Inter",sans-serif;letter-spacing:-.01em;text-shadow:0 0 22px rgba(57,255,20,.35)}
+.rp-i p.fr.n{color:var(--txt);font-size:1rem}
+.rp-i h1.fr{display:flex;align-items:center;gap:10px;font-size:1.05rem;line-height:1.3;letter-spacing:0;margin-top:22px}
 .rp-i h1.fr::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 12px rgba(57,255,20,.7)}
-@media(max-width:560px){.rp-i p.fr{font-size:1.02rem;line-height:1.45}.rp-i p.fr.n{font-size:.95rem}.rp-i p.fr+p.fr{margin-top:10px}.rp-i h1.fr{font-size:1.02rem;margin-top:16px}}
+@media(max-width:560px){.rp-i p.fr{font-size:.98rem;line-height:1.45;margin-top:8px}.rp-i p.fr.es{font-size:1.05rem;margin-bottom:14px}.rp-i p.fr.es b{margin:4px 0 8px}.rp-i p.fr.n{font-size:.94rem}.rp-i h1.fr{font-size:1rem;margin-top:14px}}
 .rp-f .rp-c.fine .rp-e{margin:0 0 14px}
 /* informativa sui dati */
 .rp-pv{font-size:.86rem;color:var(--m);margin-top:6px}
