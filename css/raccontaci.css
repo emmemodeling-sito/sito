@@ -109,15 +109,15 @@
 .vip .rp-f input[type=text],.vip .rp-f textarea{background:#0e1213}
 .vip .rp-f .btn,.vip .rp-ok .btn{border-radius:12px}
 .vip .rp-ok{border:1px solid var(--l);border-radius:22px;padding:30px;background:#070909;max-width:none}
-@media(min-width:900px){.vip .rp{gap:36px;padding-top:56px}.vip .rp-i{position:sticky;top:90px}}
+@media(min-width:900px){.vip .rp{gap:36px;padding-top:56px}}
 @media(max-width:899px){.vip .rp{gap:18px;padding-top:22px}.vip .inv .rp-i .fr{display:none!important}.vip .inv .rp-i{padding-bottom:4px}}
 @media(max-width:560px){.vip .rp-i{padding:22px 20px 0;border-radius:18px}.vip .rp-i picture img{width:128px;margin-bottom:24px}.vip .rp-i h1.fr{margin:18px -20px 0;padding:15px 20px}.vip .rp-f,.vip .rp-ok{padding:24px 18px 14px;border-radius:18px}}
 .vip .rp-i p.fr.es b{font-size:clamp(1.6rem,7.2vw,2.4rem)}
 .vip .rp-pv summary u{white-space:nowrap}
-/* stampante animata, la stessa della home */
-.vip .st3{position:absolute;top:22px;right:16px;width:158px;margin:0}
-.js .vip .st3 .one{animation-duration:1.8s;animation-delay:.3s}
-.vip .st3 .prt,.vip .st3 .spk{animation-delay:1.9s}.vip .st3 .fil{animation-delay:1.9s!important}
-.vip .rp-i picture img{width:128px;margin-bottom:58px}
-@media(max-width:899px){.vip .inv .st3{display:none}.vip .inv .rp-i picture img{margin-bottom:18px}}
-@media(max-width:560px){.vip .st3{top:16px;right:12px;width:138px}.vip .rp-i picture img{width:116px;margin-bottom:44px}}
+/* monitor animati, gli stessi della home */
+.vip .mon{width:100%;max-width:none;margin:0 0 22px}
+.js .vip .mon .one{animation-duration:1.6s;animation-delay:.2s}
+.js .vip .mon .glass,.vip .mon .cad{animation-delay:1.3s}
+.vip .rp-i picture img{width:128px;margin-bottom:20px}
+@media(max-width:899px){.vip .mon{max-width:460px}.vip .inv .mon{display:none}}
+@media(max-width:560px){.vip .rp-i picture img{width:112px;margin-bottom:14px}.vip .mon{margin-bottom:16px}}
