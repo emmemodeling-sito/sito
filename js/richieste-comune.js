@@ -16,12 +16,3 @@ export function indirizzo(t) {
 }
 
 export const CDN = 'https://www.gstatic.com/firebasejs/13.5.0/';
-
-/* Emme Friends: dalla password si ricava il codice del documento in Firestore (accessi/{codice}).
-   La password non è scritta nel sito: la sceglie Maico in /richieste. */
-export async function codice(password) {
-  var e = new TextEncoder(), p = String(password || '').toLowerCase().replace(/\s+/g, '');
-  var k = await crypto.subtle.importKey('raw', e.encode(p), 'PBKDF2', false, ['deriveBits']);
-  var b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('emme-friends'), iterations: 200000 }, k, 128);
-  return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
-}
